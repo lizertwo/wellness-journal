@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Wellness Journal</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f3f4f6;
+  --bg2:#eceff2;
+  --card:#ffffff;
+  --card2:#f8f9fb;
+  --text:#111827;
+  --muted:#6b7280;
+  --line:#e5e7eb;
+  --accent:#1f2937;
+  --accent2:#9ca3af;
+  --green:#335a47;
+  --shadow:0 12px 35px rgba(17,24,39,.08);
+}
+body{margin:0;background:linear-gradient(180deg,#f7f7f8 0%,#edf1f2 100%);color:var(--text);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:980px;margin:auto;padding:20px 16px 60px}
+.hero{background:linear-gradient(135deg,#fafafa 0%,#eef2f4 55%,#e9ecef 100%);border:1px solid var(--line);border-radius:30px;padding:24px;box-shadow:var(--shadow)}
+.heroGrid{display:grid;grid-template-columns:1fr;gap:18px;align-items:stretch}
+@media (max-width:840px){.heroGrid{grid-template-columns:1fr}}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6b7280}
+h1{font:700 52px/1.02 Georgia,serif;margin:8px 0 12px;color:#111827}
+.subtitle{font-size:17px;color:#4b5563;max-width:640px}
+.motivation{margin-top:14px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border:1px solid #e7eaee;border-radius:18px;padding:14px 16px;color:#374151}
+.heroTags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tag{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid #e5e7eb;color:#374151;font-size:12px}
+
+section,.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:14px;box-shadow:0 8px 24px rgba(17,24,39,.03)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:1fr}h1{font-size:42px}}
+.kpi{background:linear-gradient(180deg,#fff 0%,#f7f8fa 100%);border:1px solid #e7e9ee;border-radius:18px;padding:14px}
+.kpiLabel{font-size:12px;color:var(--muted)}
+.kpiValue{font:700 30px/1.08 Georgia,serif;margin-top:6px}
+.small{font-size:12px;color:var(--muted)}
+.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.between{justify-content:space-between}
+button,input,select,textarea{font:inherit;border:1px solid #d9dee5;border-radius:12px;padding:10px 12px;background:#fff;color:inherit}
+button{cursor:pointer}button.primary{background:#111827;color:#fff;border:0}button.soft{background:#f4f5f7}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #9ca3af;outline-offset:1px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media (max-width:560px){.cols,.cols3{grid-template-columns:1fr}}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}.calendar button{padding:10px 2px;border:0;background:#f5f6f8;min-height:56px}.calendar button.active{background:#111827;color:#fff}.calendar small{display:block;font-size:10px;color:inherit}
+.total{font:700 42px/1.04 Georgia,serif;margin:6px 0}
+.entry{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #edf0f4}.entry div{flex:1}.entry button{padding:6px 9px}
+textarea{width:100%;min-height:90px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid #edf0eb;font-size:14px}
+.progress{height:12px;background:#eceff3;border-radius:999px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#9ca3af,#111827);width:0}
+.targetbox{margin-top:10px;padding:14px;background:#f6f7f9;border-radius:16px;border:1px solid #e7eaf0}
+.footerNote{color:#67707c;font-size:12px;margin-top:18px}
+.quoteBox{padding:14px;border-radius:18px;background:linear-gradient(180deg,#f7f8fb 0%,#eff2f5 100%);border:1px solid #e6e9ef;color:#374151}
+hr.soft{border:0;border-top:1px solid #eceef2;margin:16px 0}
+.hero{padding:32px 28px}.heroTags{max-width:680px}.heroTags .tag{justify-content:center;padding:10px 14px}.hero h1{margin-bottom:14px}@media(max-width:560px){.hero{padding:22px 18px}}
+
+.journalNav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 6px;position:sticky;top:0;z-index:5;background:#f3f4f6;padding:8px 0}.journalNav button{font-weight:650;line-height:1.35;padding:12px 5px}.journalNav button small{display:block;font-weight:400;margin-top:4px}.journalNav button[aria-pressed="true"]{background:#111827;color:white;border-color:#111827}.journalPage[hidden]{display:none!important}.journalPage input,.journalPage select{max-width:100%}@media(max-width:560px){.journalNav button{font-size:12px}}
+.woRow{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:6px;margin:8px 0}.woRow input{min-width:0}.woHistoryItem{border-top:1px solid #ddd;padding:12px 0}.woHistoryItem p{margin:6px 0}.woHistoryItem button{margin-right:8px}@media(max-width:560px){.journalNav{grid-template-columns:repeat(2,minmax(0,1fr))}.woRow{grid-template-columns:repeat(3,minmax(0,1fr))}.woRow input:first-child{grid-column:span 2}}
+
+.homeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}.homeCard{text-align:left;display:flex;flex-direction:column;align-items:flex-start;min-height:200px;padding:24px;border-radius:20px;background:#fff;box-shadow:var(--shadow);transition:transform .18s,border-color .18s}.homeCard:hover{transform:translateY(-3px);border-color:#333}.homeCard .num{font:italic 16px Georgia,serif;color:#6b7280;letter-spacing:.12em}.homeCard strong{font:500 30px/1.15 Georgia,serif;margin:15px 0 5px}.homeCard .zh{font-size:15px}.homeCard .desc{font-size:13px;color:var(--muted);margin:10px 0 18px}.homeCard .arrow{margin-top:auto;align-self:flex-end;font-size:22px}.homeFoot{display:flex;justify-content:space-between;gap:12px;margin:26px 0;color:var(--muted);font-size:11px;letter-spacing:.12em}.journalNav{grid-template-columns:repeat(5,minmax(0,1fr))}.journalNav[hidden],.hero[hidden]{display:none!important}@media(max-width:560px){.homeGrid{gap:9px}.homeCard{padding:15px;min-height:180px}.homeCard strong{font-size:23px}.journalNav{grid-template-columns:repeat(3,minmax(0,1fr))}.homeFoot{flex-wrap:wrap}} 
+
+/* V18 — botanical editorial palette, decorative CSS only */
+:root{--bg:#f8f5ef;--bg2:#eee8de;--card:#fffdf9;--card2:#f7f2eb;--text:#303a35;--muted:#626e66;--line:#e2ded5;--accent:#35594b;--accent2:#8da89b;--green:#35594b;--shadow:0 12px 30px rgba(56,62,48,.08)}
+body{background:radial-gradient(ellipse at 95% 0%,#e5eee4 0%,transparent 45%),radial-gradient(ellipse at 0% 35%,#f5e4db 0%,transparent 45%),#f8f5ef;color:var(--text)}
+main{max-width:1040px;padding-top:28px}.hero{position:relative;overflow:hidden;isolation:isolate;padding:42px 36px;background:linear-gradient(120deg,#e6eee3 0%,#f5f1e6 56%,#f3dcd5 100%);border-color:#dcded3}.hero:before,.hero:after{content:'';position:absolute;z-index:-1;pointer-events:none}.hero:before{width:290px;height:290px;right:-85px;top:-105px;border:1px solid #879b82;border-radius:50%;box-shadow:0 0 0 22px #ffffff24,0 0 0 45px #ffffff24,0 0 0 68px #ffffff24}.hero:after{width:190px;height:100px;right:15px;bottom:-35px;background:#e6bdab66;border-radius:60% 40% 0 0;transform:rotate(-18deg)}
+h1{color:#283f35;font-weight:500;letter-spacing:-.045em;font-size:clamp(38px,6vw,68px)}.eyebrow{color:#52685a;letter-spacing:.19em}.subtitle{color:#4c5d54}.heroTags .tag{background:#fffdf8a8;border:1px solid #d9e2d5;color:#40564a}.homeIntro{margin:30px 4px 0}.homeIntro span{font-size:11px;letter-spacing:.2em;color:#66766b}.homeIntro h2{font:italic 30px Georgia,serif;margin:6px 0;color:#35594b}.homeIntro p{margin:4px 0;color:var(--muted)}
+.homeGrid{margin-top:16px;gap:16px}.homeCard{position:relative;overflow:hidden;isolation:isolate;border:1px solid #0000000b;min-height:230px;padding:26px 24px;box-shadow:0 8px 24px #373b3010}.homeCard:after{content:'';position:absolute;right:-42px;bottom:-65px;width:178px;height:178px;border-radius:50%;border:1px solid currentColor;opacity:.12;box-shadow:0 0 0 18px #ffffff55,0 0 0 36px #ffffff33;z-index:-1;pointer-events:none}.homeCard[data-entry=food]{background:#f5e2d6;color:#754c38}.homeCard[data-entry=body]{background:#dceadf;color:#385b48}.homeCard[data-entry=profile]{background:#eae1f1;color:#655174}.homeCard[data-entry=workout]{background:#f4e8c9;color:#725a2e}.homeCard strong{font-weight:500;color:inherit;max-width:100%}.homeCard .num,.homeCard .desc{color:inherit;opacity:.86}.homeCard .desc{max-width:90%}.tileIcon{position:absolute;top:18px;right:18px;width:42px;height:42px;border:1px solid #ffffffaa;background:#ffffff80;border-radius:50%;display:grid;place-items:center}.tileIcon svg{width:23px;height:23px}.homeCard .arrow{background:#ffffffa0;width:38px;height:38px;border-radius:50%;display:grid;place-items:center}.homeCard:hover{border-color:currentColor;transform:translateY(-4px)}.homeFoot{color:#66766b}.journalNav{background:#f8f5efe8;backdrop-filter:blur(12px);border-radius:14px}.journalNav button{background:#fffdf9;border-color:var(--line)}.journalNav button[aria-pressed=true],button.primary,.calendar button.active{background:#35594b;border-color:#35594b;color:white}section,.card{background:#fffdf9;border-color:var(--line)}section h2{font:500 26px Georgia,serif;color:#35594b}button.soft,.calendar button{background:#f0eee5}button,input,select,textarea{border-color:#dedbd1;background:#fffefa}.quoteBox,.kpi,.targetbox{background:linear-gradient(135deg,#f3f1e6,#e7eee4);border-color:#dce2d6}.bar{background:linear-gradient(90deg,#9cb5a1,#35594b)}
+#page-food section:first-child{border-top:4px solid #d5a68f}#page-body section:first-child{border-top:4px solid #91b29b}#page-profile section:first-child{border-top:4px solid #bca5ce}#page-workout section:first-child{border-top:4px solid #d1b46f}
+@media(max-width:560px){main{padding-top:12px}.hero{padding:27px 19px}.heroTags .tag{padding:8px 5px;font-size:11px}.homeGrid{gap:10px}.homeCard{min-height:215px;padding:15px 12px}.homeCard strong{font-size:23px;margin-top:24px}.homeCard .desc{font-size:12px;max-width:100%}.tileIcon{width:32px;height:32px;top:10px;right:10px}.tileIcon svg{width:18px;height:18px}.homeIntro h2{font-size:26px}.journalNav{top:0}.homeCard .arrow{width:30px;height:30px}.calendar{gap:3px}}
+@media(prefers-reduced-motion:reduce){.homeCard{transition:none}.homeCard:hover{transform:none}}
+
+
+/* Seoul Editorial: independent day and night palettes */
+:root{color-scheme:light;--bg:#f4f1eb;--bg2:#e7dfd5;--card:#fcfaf6;--card2:#ece6dc;--text:#292722;--muted:#655c51;--line:#c8bfb2;--accent:#40372e;--accent2:#93836d;--green:#52634f;--tile1:#d9d2c3;--tile2:#d5d8d0;--tile3:#e0d5d8;--tile4:#e7dfd5;--buttonText:#fff;--shadow:0 12px 30px #55493b10}
+:root[data-theme=night]{color-scheme:dark;--bg:#1d1c1e;--bg2:#29262a;--card:#252326;--card2:#302c30;--text:#f1e7d9;--muted:#c0b1a3;--line:#62564e;--accent:#d9bb94;--accent2:#c6a77f;--green:#b4c7b1;--tile1:#39332e;--tile2:#303a35;--tile3:#41343c;--tile4:#403a32;--buttonText:#292722;--shadow:0 12px 30px #0003}
+body{background:var(--bg);color:var(--text)}main{max-width:1000px;padding-top:18px}.editionBar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px;border-bottom:1px solid var(--line);padding:0 0 12px}.editionBar span{font-size:10px;letter-spacing:.18em;color:var(--muted)}.editionBar select{font-size:12px;padding:6px 10px}.hero{background:var(--bg);border:0;border-radius:0;box-shadow:none;padding:24px 0 22px;border-bottom:1px solid var(--line);animation:editorEnter .7s both}.hero:before,.hero:after{display:none}.hero h1{color:var(--text);font:normal clamp(38px,8vw,84px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:20px 0}.hero h1 em{display:block;padding-left:12%;font-weight:normal}.editionMark{position:absolute;right:6%;top:25%;font-size:38px;color:var(--accent2);animation:editorSpin 18s linear infinite;pointer-events:none}.eyebrow,.subtitle,.homeIntro span,.homeIntro h2,.homeFoot,.footerNote{color:var(--muted)}.homeIntro h2{color:var(--text)}.heroTags .tag{color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:0}.homeCard{border-radius:0;min-height:200px;color:var(--text)!important;box-shadow:none;animation:editorEnter .6s both;transition:transform .25s,box-shadow .25s,background .8s,color .8s}.homeCard[data-entry=food]{background:var(--tile1)}.homeCard[data-entry=body]{background:var(--tile2);animation-delay:.09s}.homeCard[data-entry=profile]{background:var(--tile3);animation-delay:.18s}.homeCard[data-entry=workout]{background:var(--tile4);animation-delay:.27s}.homeCard strong{font-style:italic;color:var(--text)}.homeCard .tileIcon,.homeCard .arrow{background:transparent;border:0}.homeCard:after{display:none}.homeCard:hover{box-shadow:var(--shadow);transform:translateY(-4px)}.homeCard:active{transform:scale(.985)}.homeCard .arrow{transition:transform .25s}.homeCard:hover .arrow{transform:translate(3px,-3px)}
+section,.card{background:var(--card);border-color:var(--line);border-radius:8px;box-shadow:none}section h2,h1,h2,h3,strong,.kpiValue,.total{color:var(--text)}button,input,select,textarea,.journalNav button{background:var(--card);color:var(--text);border-color:var(--line);border-radius:6px}button.soft,.calendar button,.quoteBox,.kpi,.targetbox{background:var(--card2);color:var(--text);border-color:var(--line)}button.primary,.journalNav button[aria-pressed=true],.calendar button.active{background:var(--accent);border-color:var(--accent);color:var(--buttonText)}.journalNav{background:var(--bg);border-radius:0}.progress{background:var(--card2)}.bar{background:var(--accent2);transition:width .45s}td,th,.entry,.woHistoryItem,hr.soft{border-color:var(--line)}.journalPage:not([hidden]){animation:editorEnter .45s both}#weightChart text{fill:var(--muted)}#weightChart line{stroke:var(--line)}#weightChart polyline{stroke:var(--accent);stroke-dasharray:1400;animation:editorDraw 1.1s ease both}#weightChart circle{fill:var(--accent)}
+body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNav{transition:background-color .8s,color .8s,border-color .8s}.savedToast{position:fixed;bottom:22px;right:22px;background:var(--accent);color:var(--buttonText);padding:12px 18px;z-index:30;box-shadow:var(--shadow);animation:editorEnter .25s both}.savedToast[hidden]{display:none}.editorFlash{animation:editorEnter .32s both!important}
+@keyframes editorEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes editorSpin{to{transform:rotate(360deg)}}@keyframes editorDraw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}@media(max-width:560px){.editionMark{font-size:25px;right:3%;top:24%}.hero{padding:20px 0}.homeCard{min-height:190px}.homeCard strong{font-size:23px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main><div class="editionBar"><span id="editionLabel">THE EVERYDAY EDIT / DAY EDITION</span><select id="editionMode" aria-label="主题"><option value="auto">Auto · 自动</option><option value="day">Day · 日间</option><option value="night">Night · 夜间</option></select></div><div id="savedToast" class="savedToast" role="status" hidden>✓ Saved</div>
+  <header class="hero">
+    <div class="heroGrid">
+      <div>
+        <div class="eyebrow">THE DAILY EDIT &nbsp; / &nbsp; PERSONAL WELLNESS</div>
+        <span class="editionMark" id="editionMark" aria-hidden="true">✳</span><h1>The Wellness <em>Journal.</em></h1>
+        <div class="subtitle">Nourish. Move. Live. · 记录饮食、运动与日常生活。</div>
+        <div class="heroTags" style="display:grid;grid-template-columns:1fr 1fr">
+<span class="tag">我从容地照顾自己</span><span class="tag">我信任身体的感受</span><span class="tag">我享受每一餐</span><span class="tag">我有自己的节奏</span></div>
+      </div>
+    </div>
+  </header>
+<nav hidden class="journalNav" aria-label="账本分类"><button data-page="home" aria-pressed="false">← Home<small>返回首页</small></button><button data-page="food" aria-pressed="false">Food Journal<small>饮食档案</small></button><button data-page="body" aria-pressed="false">Body Data<small>身体数据</small></button><button data-page="profile" aria-pressed="false">Personal Profile<small>减脂档案</small></button><button data-page="workout" aria-pressed="false">Workout Journal<small>运动账本</small></button></nav><div id="page-home" class="journalPage"><div class="homeIntro"><span>YOUR SPACE, YOUR PACE.</span><h2>Make time for yourself.</h2><p>选择今天想记录的生活片段。</p></div><div class="homeGrid"><button type="button" class="homeCard" data-entry="food"><span class="tileIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 3v18M16 3v6a3 3 0 0 0 6 0V3M5 3v18M2 3v6a3 3 0 0 0 6 0V3"/></svg></span><span class="num">/ 01</span><strong>Food Journal.</strong><span class="zh">饮食档案</span><span class="desc">发现美食灵感 · 记录日常饮食</span><span class="arrow" aria-hidden="true">↗</span></button><button type="button" class="homeCard" data-entry="body"><span class="tileIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg></span><span class="num">/ 02</span><strong>Body Data.</strong><span class="zh">身体数据</span><span class="desc">身体测量 · 历史趋势</span><span class="arrow" aria-hidden="true">↗</span></button><button type="button" class="homeCard" data-entry="profile"><span class="tileIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span class="num">/ 03</span><strong>Personal Profile.</strong><span class="zh">个人档案</span><span class="desc">个人设置 · 日常健康参考</span><span class="arrow" aria-hidden="true">↗</span></button><button type="button" class="homeCard" data-entry="workout"><span class="tileIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span class="num">/ 04</span><strong>Workout Journal.</strong><span class="zh">运动账本</span><span class="desc">探索运动方式 · 记录每次训练</span><span class="arrow" aria-hidden="true">↗</span></button></div><div class="homeFoot"><span>THE WELLNESS JOURNAL / 2026</span><span>NOURISH. MOVE. LIVE.</span></div></div><div id="page-food" class="journalPage" hidden><section id="menuIdeas"><div class="line between"><h2>Today's Recommendations.</h2><select id="menuTaste" aria-label="菜系"></select></div><p class="small">FOOD COLLECTION · EXPLORE YOUR TASTE</p><div class="quoteBox"><div class="eyebrow" id="menuType"></div><h2 id="menuName" style="margin-top:10px"></h2><p class="small" id="menuProgress" aria-live="polite"></p></div><div class="line" style="margin:12px 0"><button class="primary" id="menuNext">Shuffle · 换一道</button><select id="menuPick" aria-label="直接选择料理"></select></div><div class="cols"><div><label for="menuWeight">参考外卖重量（g）</label><input id="menuWeight" type="number" min="1" step="1"></div><div><label for="menuDensity">参考热量（kcal / 100g）</label><input id="menuDensity" type="number" min="0" step="1"></div></div><p id="menuTotal" aria-live="polite"></p><div class="cols"><div><label for="menuQty">参考单位数量</label><input id="menuQty" type="number" min="0.1" step="0.1" value="1"></div><div><label for="menuFraction">实际或计划食用比例</label><select id="menuFraction"><option value="1">整份</option><option value="0.75">3/4份</option><option value="0.6666666667">2/3份</option><option value="0.5">半份</option><option value="0.3333333333">1/3份</option><option value="0.25">1/4份</option></select></div></div><p id="menuConsumed" aria-live="polite"></p><div class="line"><select id="menuMeal" aria-label="餐次"></select><button class="soft" id="menuFill">Add to Journal · 填入账本</button></div><p class="small">重量和热量仅为粗略参考，可按商家信息修正。汤面含汤、定食含主食，单点菜不含另点米饭；重量不含骨、壳和包装。默认按无菌菇做法，实际下单请确认。食用比例仅用于记录，不代表建议食量。</p></section><section>
+    <div class="line between"><button id="prev">‹</button><h2 id="month"></h2><button id="next">›</button></div>
+    <div class="calendar" id="calendar"></div>
+  </section><section>
+    <div class="line between"><h2 id="date"></h2><input type="date" id="picker"></div>
+    <small>实际已记录热量</small>
+    <div class="total" id="total"></div>
+    <div id="planned" class="small"></div>
+    <div id="compareTarget" class="small" style="margin-top:6px"></div>
+
+    
+
+    <div id="meals"></div>
+  </section><section>
+    <h2 id="formTitle">添加饮食</h2>
+    <form id="form">
+      <select id="meal"></select>
+      <input id="food" placeholder="具体食物名称" required>
+      <div class="cols"><input id="portion" placeholder="份量（如半杯 / 10根 / 半个）"><input id="kcal" type="number" min="0" step="1" placeholder="热量 kcal" required></div>
+      <select id="status"><option value="yes">已食用</option><option value="no">计划食用</option></select>
+      <div class="line"><button class="primary" type="submit">保存记录</button><button type="button" id="cancel" hidden>取消编辑</button></div>
+    </form>
+  </section><section>
+    <h2>快速热量计算</h2>
+    <div class="cols"><input id="density" type="number" min="0" placeholder="每100克 kcal"><input id="grams" type="number" min="0" placeholder="食用克数"></div>
+    <p id="calc" class="small">输入营养标签和份量</p>
+    <button id="apply" class="soft">填入热量</button>
+  </section><section>
+    <h2>每日备注</h2>
+    <textarea id="note" placeholder="饮食感受、体重变化、聚餐、姨妈期、水肿等"></textarea>
+  </section><section>
+    <h2>月度总览</h2>
+    <table>
+      <thead><tr><th>日期</th><th>实际 kcal</th><th>含计划 kcal</th><th>参考值</th></tr></thead>
+      <tbody id="overview"></tbody>
+    </table>
+  </section></div><div id="page-body" class="journalPage" hidden><section><div class="line between"><h2>Body Data · 身体数据</h2><span class="small">实际测量记录</span></div><div class="cols"><div><label class="small">身高（cm）</label><input id="height" type="number" min="50" max="250" placeholder="例如 169"></div><div><label class="small">当前体重（kg）</label><input id="currentWeight" type="number" min="1" max="300" step="0.1" placeholder="例如 57"></div></div><div class="cols" style="margin-top:10px"><div><label for="bodyAge" class="small">Age · 年龄</label><input id="bodyAge" type="number" min="18" max="120" step="1" placeholder="成年人年龄"></div><div><label for="bodySex" class="small">公式生理性别参数</label><select id="bodySex"><option value="">请选择（选填）</option><option value="female">女性</option><option value="male">男性</option></select></div></div><div class="line" style="margin:12px 0"><button id="saveBody" class="primary">保存身体数据</button></div><div class="grid2"><div class="kpi"><div class="kpiLabel">BMI</div><div class="kpiValue" id="bmi">—</div><div class="small" id="bmiText">等待填写身高和体重</div></div><div class="kpi"><div class="kpiLabel">BMR · 基础代谢</div><div class="kpiValue" id="bmr">—</div><div class="small">kcal/day · 成人 Mifflin–St Jeor 公式估算</div></div></div><p class="small">基础代谢不是每日饮食目标；每日总能量需求还包括活动与其他消耗。</p></section><section id="weightTrend"><div class="line between"><h2>Weight Trend · 体重变化</h2><select id="weightRange" aria-label="时间范围"><option value="7">最近7天</option><option value="30" selected>最近30天</option><option value="all">全部记录</option></select></div><div class="cols"><input id="weightDate" type="date" aria-label="测量日期"><input id="weightValue" type="number" min="1" max="300" step="0.1" placeholder="体重 kg" aria-label="体重 kg"></div><div class="line" style="margin-top:10px"><button id="weightSave" class="primary">保存体重</button><button id="weightDelete">删除该日记录</button></div><p id="weightDetail" class="small" aria-live="polite"></p><svg id="weightChart" viewBox="0 0 640 260" role="img" aria-label="体重变化折线图" style="width:100%;height:auto"></svg><p class="small">仅显示实际测量值。日常体重受水分等因素影响。记录保存在当前浏览器。</p></section></div><div id="page-profile" class="journalPage" hidden><section><h2>Personal Profile · 个人健康档案</h2><div class="cols"><div><label class="small">目标体重（kg）</label><input id="goalWeight" type="number" min="1" max="300" step="0.1" placeholder="选填"></div></div><div class="line" style="margin-top:10px"><button id="saveProfile" class="primary">保存档案</button><button id="clearProfile" class="soft">清空目标</button></div></section><section>
+      <h2>个人档案总览</h2>
+      <div class="grid2">
+        
+        <div class="kpi"><div class="kpiLabel">距离目标</div><div class="kpiValue" id="lossProgress">—</div><div class="small" id="lossText">等待填写目标体重</div></div>
+        <div class="kpi"><div class="kpiLabel">所选日期热量参考值</div><div class="kpiValue" id="todayTargetCard">—</div><div class="small">修改后向未来同步</div></div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="line between"><strong>目标进度</strong><span class="small" id="progressText">未设置目标</span></div>
+        <div class="progress" style="margin-top:8px"><div id="goalBar" class="bar"></div></div>
+      </div>
+    </section><section><h2>每日参考设置</h2><div class="targetbox">
+      <label for="target"><strong>全局每日热量参考值（kcal）</strong></label>
+      <input id="target" type="number" min="1" step="1" placeholder="选填">
+      <div class="line">
+        <button id="saveTarget" class="primary">保存并应用于今天及以后</button>
+        <button id="clearTarget" class="soft">从今天起取消参考值</button>
+      </div>
+      <p class="small">你只需要设定一次。以后如果修改，会从修改当天开始同步到未来日期，但不会改动之前日期。</p>
+      <p id="targetSummary" class="small"></p>
+    </div></section></div>
+  <div class="footerNote">热量、BMI 与进度仅用于个人记录和自我管理，不构成医疗建议。</div>
+<div id="page-workout" class="journalPage" hidden><section><h2>Workout Journal.</h2><p class="small">MOVEMENT COLLECTION · 记录实际运动和训练</p><div class="cols"><div><label>运动类别</label><select id="woCat"></select></div><div><label>搜索运动</label><input id="woSearch" placeholder="例如 网球、瑜伽"></div><div><label>选择运动</label><select id="woActivity"></select></div></div><p class="small" id="woReference"></p><button id="woChoose">使用所选运动名称</button><div class="cols"><div><label>训练日期</label><input type="date" id="woDate"></div><div><label>运动名称 / 训练部位</label><input id="woArea" placeholder="例如 网球或臀腿"></div><div><label>训练时长（分钟）</label><input type="number" min="0" id="woMinutes"></div><div><label>参考运动消耗（kcal，选填）</label><input type="number" min="0" id="woEnergy"></div></div><p class="small">运动消耗为粗略估算，独立记录，不从饮食摄入中扣除。</p><h3>Exercises · 训练动作（举铁时选填）</h3><div id="woRows"></div><button id="woAdd">+ 添加动作 / 组</button><p><label>训练备注</label><textarea id="woNote" rows="2"></textarea></p><div class="line"><button class="primary" id="woSave">保存训练 / 打卡</button><button id="woNew">新建</button></div><p id="woMessage" class="small" role="status"></p></section><section><h2>Training History.</h2><div class="cols"><div><label>按月份筛选</label><input type="month" id="woMonth"></div><div><label>训练统计</label><p id="woStats"></p></div></div><p><label>导入旧运动账本（JSON，仅保存在本机）</label><input id="woImport" type="file" accept=".json,application/json"></p><div id="woHistory"></div></section></div></main>
+<script>
+const $=id=>document.getElementById(id), meals=['早餐','午餐','下午茶','晚餐','夜宵','饮品'];
+const seed={records:{},notes:{},weights:{},profile:{height:'',currentWeight:'',goalWeight:''},targetHistory:{},startWeight:''};
+let data;try{data=JSON.parse(localStorage.getItem('diet-v1'))||seed}catch{data=seed}
+data.profile??={height:'',currentWeight:'',goalWeight:''}; data.targetHistory??={}; data.notes??={}; data.records??={};
+let now=new Date(),day=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`,view=new Date(now.getFullYear(),now.getMonth(),1),edit=-1;
+const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const sum=a=>a.reduce((s,r)=>s+r.kcal,0), rows=()=>data.records[day]||[];
+function save(){try{localStorage.setItem('diet-v1',JSON.stringify(data));showSaved()}catch{alert('浏览器存储不可用，请导出备份')}}
+function el(tag,text,cls){let e=document.createElement(tag); if(text!==undefined&&text!==null)e.textContent=text; if(cls)e.className=cls; return e}
+function reset(){edit=-1; $('form').reset(); $('formTitle').textContent='添加饮食'; $('cancel').hidden=true}
+function selectDay(d){day=d;$('weightDate').value=d;$('weightValue').value=data.weights?.[d]??''; view=new Date(d+'T12:00:00'); view.setDate(1); reset(); render()}
+function today(){return fmt(new Date())}
+function targetFor(d){let k=Object.keys(data.targetHistory||{}).filter(x=>x<=d).sort().pop(); return k?data.targetHistory[k]:null}
+function todayTarget(){return targetFor(day)}
+function changeTarget(v){let d=today(); for(let k of Object.keys(data.targetHistory)) if(k>=d) delete data.targetHistory[k]; data.targetHistory[d]=v; save(); render()}
+function clearTargetFromToday(){let d=today(); for(let k of Object.keys(data.targetHistory)) if(k>=d) delete data.targetHistory[k]; data.targetHistory[d]=null; save(); render()}
+
+function updateBmr(){const h=Number($('height').value),w=Number($('currentWeight').value),a=Number($('bodyAge').value),sex=$('bodySex').value;const valid=h>0&&w>0&&a>=18&&a<=120&&Number.isInteger(a)&&['female','male'].includes(sex);$('bmr').textContent=valid?Math.round(10*w+6.25*h-5*a+(sex==='female'?-161:5)):'—';}
+for(const id of ['height','currentWeight','bodyAge','bodySex']) $(id).addEventListener('input',updateBmr);
+
+function renderProfile(){
+  const p=data.profile||{}; $('height').value=p.height||''; $('currentWeight').value=p.currentWeight||''; $('goalWeight').value=p.goalWeight||'';
+  $('bodyAge').value=p.age||''; $('bodySex').value=p.sex||''; updateBmr();
+  let h=Number(p.height), cw=Number(p.currentWeight), gw=Number(p.goalWeight);
+  let bmi=(h>0&&cw>0)?(cw/((h/100)*(h/100))):null;
+  $('bmi').textContent=bmi?bmi.toFixed(1):'—';
+  $('bmiText').textContent=bmi?(bmi<18.5?'偏轻范围':bmi<24?'正常范围':bmi<28?'偏高范围':'较高范围'):'等待填写身高和体重';
+  let left=(cw>0&&gw>0)?(cw-gw):null;
+  $('lossProgress').textContent=left===null?'—':(left<=0?'已达到':'差 '+left.toFixed(1)+'kg');
+  $('lossText').textContent=(cw>0&&gw>0)?('当前 '+cw.toFixed(1)+'kg → 目标 '+gw.toFixed(1)+'kg'):'等待填写目标体重';
+  let progress=0, text='未设置目标';
+  if(cw>0&&gw>0){
+    let start=Number(data.startWeight||cw);
+    if(!Number.isFinite(start)||start<=0) start=cw;
+    if(start<=gw){progress=cw<=gw?100:0; text=cw<=gw?'已达到目标':'可补充起始体重后显示更准确进度';}
+    else{
+      let total=start-gw, done=start-cw;
+      progress=Math.max(0,Math.min(100,total>0?(done/total*100):0));
+      text=cw<=gw?'已达到目标':`进度 ${progress.toFixed(0)}% · 还差 ${(cw-gw).toFixed(1)} kg`;
+    }
+  }
+  $('goalBar').style.width=progress+'%'; $('progressText').textContent=text;
+}
+function renderTarget(){
+  let t=todayTarget(); $('target').value=targetFor(today())??''; $('targetSummary').textContent=day+' 的参考值：'+(t==null?'未设置':t+' kcal'); $('todayTargetCard').textContent=t==null?'—':t+' kcal';
+}
+function compareText(){$('compareTarget').textContent='参考值不限制实际饮食。';}
+function renderWeight(){
+ data.weights??={};const date=$('weightDate');if(!date.value){date.value=day;$('weightValue').value=data.weights[day]??''}date.max=today();
+ const svg=$('weightChart');svg.replaceChildren();const cutoff=new Date(today()+'T12:00:00');const range=$('weightRange').value;if(range!=='all')cutoff.setDate(cutoff.getDate()-Number(range)+1);
+ const points=Object.entries(data.weights).map(([d,w])=>[d,Number(w)]).filter(([d,w])=>Number.isFinite(w)&&w>0&&d<=today()&&(range==='all'||d>=fmt(cutoff))).sort((a,b)=>a[0].localeCompare(b[0]));
+ const node=(tag,attrs,txt)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(txt!=null)e.textContent=txt;svg.append(e);return e};
+ if(!points.length){node('text',{x:320,y:130,'text-anchor':'middle',fill:'#6b7280','font-size':16},'暂无实际体重记录');$('weightDetail').textContent='选择日期并输入测量值，即可绘制趋势。';return;}
+ const vals=points.map(p=>p[1]),lo=Math.min(...vals)-.5,hi=Math.max(...vals)+.5,ts=points.map(p=>Date.parse(p[0]+'T12:00:00Z')),min=ts[0],max=ts[ts.length-1];const x=i=>max===min?340:65+(ts[i]-min)/(max-min)*550,y=w=>215-(w-lo)/(hi-lo)*185;
+ for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4,yy=y(v);node('line',{x1:60,x2:615,y1:yy,y2:yy,stroke:'#e5e7eb'});node('text',{x:52,y:yy+4,'text-anchor':'end',fill:'#6b7280','font-size':12},v.toFixed(1));}
+ if(points.length>1)node('polyline',{points:points.map((p,i)=>x(i)+','+y(p[1])).join(' '),fill:'none',stroke:'#374151','stroke-width':2.5});
+ points.forEach(([d,w],i)=>{let c=node('circle',{cx:x(i),cy:y(w),r:5,fill:'#374151',tabindex:0,role:'button','aria-label':d+' '+w+' kg'});let show=()=>{$('weightDetail').textContent=d+' · '+w.toFixed(1)+' kg';date.value=d;$('weightValue').value=w};c.onclick=show;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}};if(i===0||i===points.length-1)node('text',{x:x(i),y:240,'text-anchor':i===0&&points.length>1?'start':i===points.length-1&&points.length>1?'end':'middle',fill:'#6b7280','font-size':12},d.slice(5));});$('weightDetail').textContent=points.length+' 条实际记录';
+}
+$('weightRange').onchange=renderWeight;
+$('weightDate').onchange=()=>{$('weightValue').value=data.weights?.[$('weightDate').value]??''};
+$('weightSave').onclick=()=>{let d=$('weightDate').value,w=Number($('weightValue').value);if(!d||d>today()||!$('weightValue').value||!Number.isFinite(w)||w<1||w>300){alert('请输入有效的实际测量日期和体重');return}data.weights??={};data.weights[d]=w;save();renderWeight()};
+$('weightDelete').onclick=()=>{let d=$('weightDate').value;if(data.weights?.[d]!=null&&confirm('删除该日体重记录？')){delete data.weights[d];$('weightValue').value='';save();renderWeight()}};
+
+function render(){renderWeight();
+  renderProfile(); renderTarget();
+  let y=view.getFullYear(),m=view.getMonth(); $('month').textContent=`${y}年 ${m+1}月`;
+  $('calendar').replaceChildren(); ['一','二','三','四','五','六','日'].forEach(w=>$('calendar').append(el('small',w)));
+  for(let i=0;i<(new Date(y,m,1).getDay()+6)%7;i++) $('calendar').append(el('span',''));
+  for(let i=1;i<=new Date(y,m+1,0).getDate();i++){
+    let d=fmt(new Date(y,m,i)), b=el('button',i,d===day?'active':''); b.append(el('small',data.records[d]?.length?sum(data.records[d].filter(r=>r.done))+'':'·')); b.onclick=()=>selectDay(d); $('calendar').append(b)
+  }
+  $('date').textContent=day; $('picker').value=day; $('total').textContent=rows().some(r=>r.done)?sum(rows().filter(r=>r.done))+' kcal':'—'; $('planned').textContent='含计划：'+sum(rows())+' kcal'; compareText(); $('note').value=data.notes[day]||'';
+  $('meals').replaceChildren();
+  for(let m of meals){
+    let h=el('h2',m+' · '+sum(rows().filter(r=>r.meal===m))+' kcal'); $('meals').append(h); let found=false;
+    rows().forEach((r,i)=>{ if(r.meal!==m) return; found=true; let line=el('div','', 'entry'), check=document.createElement('input'); check.type='checkbox'; check.checked=r.done; check.setAttribute('aria-label','已食用'); check.onchange=()=>{r.done=check.checked; save(); render()};
+      let info=el('div',r.food); info.append(document.createElement('br'), el('small',(r.portion||'未填写份量')+' · '+(r.done?'已食用':'计划')));
+      let kcal=el('span',r.kcal+' kcal'), b=el('button','编辑'), del=el('button','删除');
+      b.onclick=()=>{ edit=i; $('meal').value=r.meal; $('food').value=r.food; $('portion').value=r.portion; $('kcal').value=r.kcal; $('status').value=r.done?'yes':'no'; $('formTitle').textContent='编辑饮食'; $('cancel').hidden=false; $('form').scrollIntoView({behavior:'smooth'})};
+      del.onclick=()=>{ if(confirm('删除这条记录？')){ rows().splice(i,1); reset(); save(); render() }};
+      line.append(check,info,kcal,b,del); $('meals').append(line);
+    });
+    if(!found) $('meals').append(el('small','暂无记录'));
+  }
+  $('overview').replaceChildren();
+  Object.keys(data.records).sort().filter(d=>d.startsWith(fmt(view).slice(0,7))&&data.records[d].length).forEach(d=>{
+    let tr=el('tr',''); [d,sum(data.records[d].filter(r=>r.done)),sum(data.records[d]),targetFor(d)??'—'].forEach(v=>tr.append(el('td',v))); $('overview').append(tr)
+  });
+}
+meals.forEach(m=>$('meal').append(el('option',m)));
+$('form').onsubmit=e=>{e.preventDefault(); let r={meal:$('meal').value,food:$('food').value.trim(),portion:$('portion').value.trim(),kcal:Number($('kcal').value),done:$('status').value==='yes'}; if(!r.food||!Number.isFinite(r.kcal)||r.kcal<0)return; data.records[day]??=[]; if(edit<0) rows().push(r); else rows()[edit]=r; save(); reset(); render()};
+$('cancel').onclick=reset;
+$('prev').onclick=()=>{view.setMonth(view.getMonth()-1); render()};
+$('next').onclick=()=>{view.setMonth(view.getMonth()+1); render()};
+$('picker').onchange=e=>{if(e.target.value) selectDay(e.target.value)};
+$('note').oninput=e=>{data.notes[day]=e.target.value; save()};
+function calc(){let a=$('density').value,b=$('grams').value; return a!==''&&b!==''&&Number(a)>=0&&Number(b)>=0?Math.round(Number(a)*Number(b)/100):null}
+for(let id of ['density','grams']) $(id).oninput=()=>{$('calc').textContent=calc()===null?'输入营养标签和份量':calc()+' kcal'};
+$('apply').onclick=()=>{if(calc()!==null) $('kcal').value=calc()};
+function download(name,content,type){let u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a'); a.href=u; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function targetValue(){let v=Number($('target').value); if(!$('target').value||!Number.isSafeInteger(v)||v<=0){alert('请输入有效的正整数热量参考值'); return null} return v}
+$('saveTarget').onclick=()=>{let v=targetValue(); if(v!==null) changeTarget(v)};
+$('clearTarget').onclick=()=>{if(confirm('从今天起取消参考值？历史日期不受影响。')) clearTargetFromToday()};
+$('saveBody').onclick=()=>{if($('bodyAge').value&&(!$('bodyAge').checkValidity())){alert('请输入18–120岁的整数年龄，或留空');return}data.profile.age=$('bodyAge').value;data.profile.sex=$('bodySex').value;data.profile.height=$('height').value;data.profile.currentWeight=$('currentWeight').value;if(!data.startWeight&&data.profile.currentWeight)data.startWeight=data.profile.currentWeight;save();render()};
+$('saveProfile').onclick=()=>{data.profile.goalWeight=$('goalWeight').value;save();render()};
+$('clearProfile').onclick=()=>{if(confirm('清空目标体重？身体数据和历史记录将保留。')){data.profile.goalWeight=''; save(); render()}};
+
+
+
+const menuIdeas=[["日料","亲子丼",145,420,"份"],["日料","照烧鸡肉丼",165,420,"份"],["日料","温泉蛋牛肉丼",175,420,"份"],["日料","三文鱼刺身丼",165,380,"份"],["日料","金枪鱼赤身丼",135,380,"份"],["日料","葱花吞拿鱼蓉丼",170,380,"份"],["日料","蒲烧鳗鱼丼",210,380,"份"],["日料","日式滑蛋虾仁丼",145,420,"份"],["日料","炙烧三文鱼丼",180,380,"份"],["日料","日式姜烧猪肉丼",180,420,"份"],["日料","盐烤三文鱼定食",155,500,"份"],["日料","盐烤鲭鱼定食",175,500,"份"],["日料","西京烧银鳕鱼定食",180,500,"份"],["日料","照烧鸡腿定食",165,500,"份"],["日料","日式汉堡肉定食",180,500,"份"],["日料","日式姜烧猪肉定食",175,500,"份"],["日料","日式炸猪排定食",210,550,"份"],["日料","唐扬鸡定食",210,550,"份"],["日料","盐烤牛舌定食",190,500,"份"],["日料","味噌煮鲭鱼定食",170,500,"份"],["日料","三文鱼握寿司",170,30,"件"],["日料","金枪鱼赤身寿司",140,30,"件"],["日料","甜虾握寿司",135,30,"件"],["日料","帆立贝握寿司",130,30,"件"],["日料","炙烧比目鱼寿司",200,30,"件"],["日料","三文鱼牛油果卷",185,250,"卷（约8件）"],["日料","加州卷",165,250,"卷（约8件）"],["日料","综合刺身拼盘",150,200,"份"],["日料","海鲜散寿司",155,380,"份"],["日料","葱花金枪鱼手卷",165,90,"个"],["日料","冷荞麦面",115,300,"份"],["日料","牛肉荞麦面",100,600,"份"],["日料","山药泥荞麦面",120,350,"份"],["日料","温泉蛋乌冬面",90,600,"份"],["日料","牛肉乌冬面",105,600,"份"],["日料","鸡肉乌冬面",90,600,"份"],["日料","海老天妇罗乌冬面",120,600,"份"],["日料","日式酱油拉面",100,700,"份"],["日料","日式盐味鸡汤拉面",95,700,"份"],["日料","日式海鲜炒乌冬",155,420,"份"],["日料","日式鸡肉咖喱饭",155,480,"份"],["日料","日式牛肉咖喱饭",170,480,"份"],["日料","日式番茄蛋包饭",180,420,"份"],["日料","日式明太子意大利面",190,380,"份"],["日料","日式寿喜烧",155,450,"份"],["日料","日式涮涮锅",115,450,"份"],["日料","日式关东煮",75,350,"份"],["日料","三文鱼茶泡饭",90,400,"份"],["日料","日式海鲜大阪烧",180,320,"份"],["日料","日式鸡肉串烧拼盘",190,250,"份"],["韩料","石锅拌饭",145,480,"份"],["韩料","韩式泡菜炒饭",180,420,"份"],["韩料","韩式烤牛肉饭",175,420,"份"],["韩料","韩式辣炒猪肉饭",185,420,"份"],["韩料","韩式辣炒鸡肉饭",165,420,"份"],["韩料","韩式酱油鸡肉饭",160,420,"份"],["韩料","韩式辣炒鱿鱼饭",150,420,"份"],["韩料","韩式章鱼拌饭",145,420,"份"],["韩料","韩式金枪鱼蛋黄酱饭",195,420,"份"],["韩料","韩式牛肉豆芽饭",155,420,"份"],["韩料","参鸡汤",100,800,"份"],["韩料","海鲜嫩豆腐汤",65,500,"份"],["韩料","泡菜豆腐汤",75,500,"份"],["韩料","韩式大酱汤",55,420,"份"],["韩料","韩式牛肉海带汤",55,420,"份"],["韩料","韩式雪浓汤",75,600,"份"],["韩料","韩式牛排骨汤",95,600,"份"],["韩料","韩式辣牛肉汤",75,600,"份"],["韩料","韩式鱼饼汤",65,500,"份"],["韩料","韩式豆芽汤饭",85,600,"份"],["韩料","平壤水冷面",85,600,"份"],["韩料","韩式辣拌冷面",155,380,"份"],["韩料","韩式炸酱面",175,420,"份"],["韩料","韩式海鲜辣汤面",100,650,"份"],["韩料","韩式鸡肉刀削面",105,600,"份"],["韩料","韩式蛤蜊刀削面",95,600,"份"],["韩料","韩式牛肉杂菜粉丝",160,320,"份"],["韩料","韩式宴会面",85,600,"份"],["韩料","韩式豆浆冷面",115,600,"份"],["韩料","韩式泡菜拌面",150,380,"份"],["韩料","原味紫菜包饭",155,250,"条"],["韩料","牛肉紫菜包饭",175,250,"条"],["韩料","金枪鱼紫菜包饭",180,250,"条"],["韩料","鸡蛋紫菜包饭",165,250,"条"],["韩料","泡菜紫菜包饭",150,250,"条"],["韩料","韩式海鲜葱饼",200,320,"份"],["韩料","韩式泡菜煎饼",195,320,"份"],["韩料","韩式辣炒年糕",165,320,"份"],["韩料","韩式蒸饺",180,250,"份"],["韩料","韩式鸡蛋吐司",260,200,"份"],["韩料","韩式烤牛排骨",280,200,"份"],["韩料","韩式烤五花肉",420,200,"份"],["韩料","韩式烤鸡腿",215,200,"份"],["韩料","韩式酱油炸鸡",285,280,"份"],["韩料","韩式甜辣炸鸡",300,280,"份"],["韩料","韩式辣炖鸡",140,400,"份"],["韩料","韩式酱炖牛排骨",230,350,"份"],["韩料","韩式蒸蛋",85,200,"份"],["韩料","韩式白切猪肉包饭",245,250,"份"],["韩料","韩式烤鲭鱼定食",175,500,"份"],["西餐","番茄虾仁意大利面",150,380,"份"],["西餐","蒜香橄榄油意大利面",210,380,"份"],["西餐","波隆那肉酱意大利面",165,420,"份"],["西餐","辣味番茄意大利面",150,380,"份"],["西餐","白酒蛤蜊意大利面",165,380,"份"],["西餐","罗勒青酱鸡肉意大利面",215,380,"份"],["西餐","奶油三文鱼意大利面",220,380,"份"],["西餐","卡邦尼意大利面",235,380,"份"],["西餐","番茄海鲜烩饭",150,380,"份"],["西餐","柠檬虾仁烩饭",155,380,"份"],["西餐","玛格丽特披萨",250,110,"片"],["西餐","意式辣肉肠披萨",300,110,"片"],["西餐","夏威夷披萨",255,110,"片"],["西餐","海鲜披萨",245,110,"片"],["西餐","烧烤鸡肉披萨",265,110,"片"],["西餐","帕尔马火腿披萨",280,110,"片"],["西餐","金枪鱼洋葱披萨",250,110,"片"],["西餐","四重芝士披萨",320,110,"片"],["西餐","菠菜乳清芝士披萨",245,110,"片"],["西餐","意式牛肉披萨",285,110,"片"],["西餐","经典牛肉汉堡",250,180,"个"],["西餐","芝士牛肉汉堡",285,230,"个"],["西餐","香烤鸡胸汉堡",200,210,"个"],["西餐","香辣鸡腿汉堡",260,210,"个"],["西餐","香酥鱼柳汉堡",255,180,"个"],["西餐","虾肉汉堡",245,200,"个"],["西餐","菠萝照烧牛肉汉堡",260,230,"个"],["西餐","牛油果鸡肉汉堡",235,230,"个"],["西餐","墨西哥辣椒汉堡",265,230,"个"],["西餐","手撕烧烤猪肉汉堡",260,230,"个"],["西餐","烟三文鱼贝果",245,230,"个"],["西餐","鸡肉牛油果三明治",220,200,"份"],["西餐","金枪鱼三明治",235,200,"份"],["西餐","火鸡胸肉三明治",190,200,"份"],["西餐","火腿芝士三明治",260,200,"份"],["西餐","鸡蛋沙拉三明治",255,200,"份"],["西餐","凯撒鸡肉卷饼",225,320,"份"],["西餐","墨西哥牛肉卷饼",205,320,"份"],["西餐","墨西哥烤鱼塔可",180,120,"个"],["西餐","意式番茄芝士帕尼尼",250,230,"份"],["西餐","香煎西冷牛排",230,200,"份"],["西餐","柠檬香草烤鸡",185,200,"份"],["西餐","香煎三文鱼",225,160,"份"],["西餐","地中海烤鲈鱼",155,200,"份"],["西餐","英式炸鱼薯条",280,420,"份"],["西餐","凯撒鸡肉沙拉",145,320,"份"],["西餐","尼斯金枪鱼沙拉",125,320,"份"],["西餐","希腊烤鸡碗",145,420,"份"],["西餐","三文鱼 Poke Bowl",160,420,"份"],["西餐","虾仁牛油果藜麦碗",150,380,"份"],["中餐","番茄牛肉饭",155,550,"份"],["中餐","番茄炒蛋饭",145,550,"份"],["中餐","宫保鸡丁饭",185,550,"份"],["中餐","鱼香肉丝饭",175,550,"份"],["中餐","麻婆豆腐饭",155,550,"份"],["中餐","青椒肉丝饭",160,550,"份"],["中餐","小炒黄牛肉饭",175,550,"份"],["中餐","农家小炒肉饭",195,550,"份"],["中餐","葱爆羊肉饭",185,550,"份"],["中餐","黄焖鸡米饭",170,550,"份"],["中餐","水煮牛肉",195,450,"份"],["中餐","水煮鱼片",160,450,"份"],["中餐","酸菜鱼",125,500,"份"],["中餐","口水鸡",220,320,"份"],["中餐","辣子鸡",290,320,"份"],["中餐","回锅肉",310,320,"份"],["中餐","剁椒蒸鱼",135,280,"份"],["中餐","藤椒鸡",210,320,"份"],["中餐","干锅虾",190,400,"份"],["中餐","麻辣烫",120,600,"份"],["中餐","龙井虾仁",130,320,"份"],["中餐","清炒虾仁",140,320,"份"],["中餐","糖醋里脊",270,320,"份"],["中餐","上海红烧肉",380,300,"份"],["中餐","油爆虾",195,320,"份"],["中餐","上海葱油鸡",205,320,"份"],["中餐","四喜丸子",265,320,"份"],["中餐","肉末蒸蛋",135,250,"份"],["中餐","家常豆腐",160,320,"份"],["中餐","西兰花炒牛肉",155,320,"份"],["中餐","兰州牛肉面",95,700,"份"],["中餐","四川担担面",205,300,"份"],["中餐","重庆小面",125,450,"份"],["中餐","重庆豌杂面",185,380,"份"],["中餐","北京炸酱面",180,380,"份"],["中餐","番茄鸡蛋面",95,600,"份"],["中餐","上海葱油拌面",220,300,"份"],["中餐","河南羊肉烩面",105,700,"份"],["中餐","新疆大盘鸡拌面",180,500,"份"],["中餐","陕西油泼面",210,350,"份"],["中餐","猪肉白菜水饺",190,25,"个"],["中餐","虾仁三鲜水饺",175,25,"个"],["中餐","牛肉锅贴",245,32,"个"],["中餐","上海生煎包",260,50,"个"],["中餐","上海小笼包",220,30,"个"],["中餐","山东煎饼卷菜",180,250,"份"],["中餐","陕西肉夹馍",265,180,"个"],["中餐","云南过桥米线",90,750,"份"],["中餐","桂林牛肉米粉",155,420,"份"],["中餐","新疆羊肉抓饭",195,420,"份"],["粤菜","港式叉烧饭",170,480,"份"],["粤菜","白切鸡饭",165,480,"份"],["粤菜","豉油鸡饭",170,480,"份"],["粤菜","烧鹅饭",205,480,"份"],["粤菜","烧鸭饭",195,480,"份"],["粤菜","脆皮烧肉饭",240,480,"份"],["粤菜","港式滑蛋叉烧饭",185,550,"份"],["粤菜","滑蛋虾仁饭",150,550,"份"],["粤菜","黑椒鸡扒饭",180,550,"份"],["粤菜","港式茄汁猪扒饭",185,550,"份"],["粤菜","鲜虾云吞面",95,480,"份"],["粤菜","水饺面",100,480,"份"],["粤菜","清汤牛腩河粉",100,600,"份"],["粤菜","柱侯牛筋面",115,550,"份"],["粤菜","鱼蛋米粉",85,550,"份"],["粤菜","鱼片头河粉",95,550,"份"],["粤菜","港式车仔面",110,600,"份"],["粤菜","沙爹牛肉公仔面",150,550,"份"],["粤菜","干炒牛河",205,550,"份"],["粤菜","星洲炒米粉",180,550,"份"],["粤菜","水晶鲜虾饺",170,30,"个"],["粤菜","鲜虾猪肉烧卖（无菌菇版）",220,30,"个"],["粤菜","鲜虾肠粉",120,200,"份"],["粤菜","牛肉肠粉",140,200,"份"],["粤菜","叉烧肠粉",150,200,"份"],["粤菜","港式叉烧包",245,75,"个"],["粤菜","蒸牛肉球",190,45,"个"],["粤菜","豉汁蒸排骨",260,180,"份"],["粤菜","港式奶黄包",280,75,"个"],["粤菜","港式萝卜糕",155,75,"片"],["粤菜","皮蛋瘦肉粥",60,500,"份"],["粤菜","生滚鱼片粥",55,500,"份"],["粤菜","生滚牛肉粥",70,500,"份"],["粤菜","荔湾艇仔粥",75,500,"份"],["粤菜","鲜虾粥",55,500,"份"],["粤菜","鸡丝粥",60,500,"份"],["粤菜","冬瓜排骨汤",45,320,"份"],["粤菜","粟米红萝卜猪骨汤",50,320,"份"],["粤菜","莲藕花生猪骨汤",75,320,"份"],["粤菜","西洋菜陈肾汤",45,320,"份"],["粤菜","清蒸鲈鱼",135,280,"份"],["粤菜","白灼鲜虾",100,250,"份"],["粤菜","豉汁蒸鱼",145,280,"份"],["粤菜","菠萝咕噜肉",250,320,"份"],["粤菜","豉椒炒牛肉",175,320,"份"],["粤菜","粟米鱼柳",170,320,"份"],["粤菜","芥兰炒牛肉",155,320,"份"],["粤菜","港式啫啫鸡煲",200,400,"份"],["粤菜","腊味煲仔饭",220,500,"份"],["粤菜","姜葱滑鸡煲仔饭",175,500,"份"]];
+let menuCurrent=null; const menuCycles=new Map();
+const menuPool=()=>menuIdeas.filter(x=>$('menuTaste').value==='全部'||x[0]===$('menuTaste').value);
+for(const t of ['全部',...new Set(menuIdeas.map(x=>x[0]))]){const o=el('option',t);o.value=t;$('menuTaste').append(o);}
+for(const m of meals){const o=el('option',m);o.value=m;$('menuMeal').append(o);} $('menuMeal').value='午餐';
+function menuCycle(){const t=$('menuTaste').value;if(!menuCycles.has(t))menuCycles.set(t,{seen:new Set(),last:null});return menuCycles.get(t);}
+function menuNumbers(){const w=Number($('menuWeight').value),d=Number($('menuDensity').value),q=Number($('menuQty').value),f=Number($('menuFraction').value);if(!$('menuWeight').value||!$('menuDensity').value||!$('menuQty').value||!Number.isFinite(w*d*q)||w<=0||d<0||q<=0)return null;return {w:w*q,d,f,total:Math.round(w*q*d/100),actual:Math.round(w*q*f),kcal:Math.round(w*q*d*f/100)};}
+function updateMenuNumbers(){const a=menuNumbers();$('menuTotal').textContent=a?'所选数量合计：约 '+Math.round(a.w)+' g · '+a.total+' kcal':'请输入有效重量、数量及热量';$('menuConsumed').textContent=a?'记录份量：约 '+a.actual+' g · '+a.kcal+' kcal':'';$('menuFill').disabled=!a;}
+function showMenu(r){menuCurrent=r;const c=menuCycle();c.seen.add(r[1]);c.last=r[1];$('menuType').textContent=r[0]+' · 每'+r[4]+'参考值';$('menuName').textContent=r[1];$('menuPick').value=r[1];$('menuProgress').textContent='发现新的用餐灵感 · 本轮随机推荐不重复';$('menuWeight').value=r[3];$('menuDensity').value=r[2];$('menuQty').value=1;$('menuFraction').value='1';updateMenuNumbers();}
+function chooseMenu(){const p=menuPool(),c=menuCycle();let available=p.filter(r=>!c.seen.has(r[1]));if(!available.length){c.seen.clear();available=p.filter(r=>r[1]!==c.last);}showMenu(available[Math.floor(Math.random()*available.length)]||p[0]);}
+function menuCategory(){const p=menuPool();$('menuPick').replaceChildren();for(const r of p){const o=el('option',r[1]);o.value=r[1];$('menuPick').append(o);}chooseMenu();}
+$('menuTaste').onchange=menuCategory;$('menuNext').onclick=chooseMenu;$('menuPick').onchange=()=>{const r=menuPool().find(r=>r[1]===$('menuPick').value);if(r)showMenu(r);};
+for(const id of ['menuWeight','menuDensity','menuQty','menuFraction'])$(id).addEventListener('input',updateMenuNumbers);
+$('menuFill').onclick=()=>{const a=menuNumbers();if(!a||!menuCurrent)return;reset();$('meal').value=$('menuMeal').value;$('food').value=menuCurrent[1];$('portion').value='约 '+a.actual+' g';$('kcal').value=a.kcal;$('status').value='no';$('form').scrollIntoView({behavior:'smooth'});};menuCategory();
+
+const journalRoutes=['home','food','body','profile','workout'];
+function openPage(page,updateHash=true){if(!journalRoutes.includes(page))page='home';for(const b of document.querySelectorAll('.journalNav button')){const active=b.dataset.page===page;b.setAttribute('aria-pressed',String(active));$('page-'+b.dataset.page).hidden=!active;}document.querySelector('.journalNav').hidden=page==='home';document.querySelector('.hero').hidden=page!=='home';if(updateHash&&location.hash!=='#'+page)history.pushState(null,'','#'+page);window.scrollTo(0,0);}
+for(const b of document.querySelectorAll('.journalNav button'))b.addEventListener('click',()=>openPage(b.dataset.page));
+for(const b of document.querySelectorAll('[data-entry]'))b.addEventListener('click',()=>openPage(b.dataset.entry));
+window.addEventListener('popstate',()=>openPage(location.hash.slice(1)||'home',false));window.addEventListener('hashchange',()=>openPage(location.hash.slice(1)||'home',false));openPage(location.hash.slice(1)||'home',false);
+render();
+
+const woKey='diet-workout-v1';let woData=[];try{const v=JSON.parse(localStorage.getItem(woKey)||'[]');if(Array.isArray(v))woData=v;}catch{}let woEdit=null;
+const woEl=id=>document.getElementById(id);function woToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function woPersist(){try{localStorage.setItem(woKey,JSON.stringify(woData));showSaved();return true}catch{woEl('woMessage').textContent='保存失败：浏览器存储不可用';return false}}
+function woRow(v=['','','',1]){const r=document.createElement('div');r.className='woRow';const labels=['动作名称','重量 kg','次数/组','组数'];v.forEach((x,i)=>{const a=document.createElement('input');a.type=i?'number':'text';a.placeholder=labels[i];a.setAttribute('aria-label',labels[i]);a.value=x;if(i){a.min=i===1?'0':'1';a.step=i===1?'any':'1'}r.append(a)});const b=document.createElement('button');b.textContent='删除';b.onclick=()=>r.remove();r.append(b);woEl('woRows').append(r);}
+function woLoad(v){woEdit=v?.id||null;woEl('woDate').value=v?.date||woToday();woEl('woArea').value=v?.area||'';woEl('woMinutes').value=v?.minutes??'';woEl('woEnergy').value=v?.energy??'';woEl('woNote').value=v?.note||'';woEl('woRows').replaceChildren();(v?.rows||[['','','',1]]).forEach(woRow);woEl('woMessage').textContent='';}
+function woRender(){const m=woEl('woMonth').value, a=woData.filter(x=>!m||x.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date));woEl('woStats').textContent=a.length+' 次训练 · '+a.reduce((n,x)=>n+(x.minutes||0),0)+' 分钟';const h=woEl('woHistory');h.replaceChildren();for(const x of a){const div=document.createElement('div');div.className='woHistoryItem';const title=document.createElement('h3');title.textContent=x.date+' · '+x.area;div.append(title);const p=document.createElement('p');p.textContent=x.minutes+' 分钟'+(x.energy==null?'':' · 参考消耗 '+x.energy+' kcal');div.append(p);for(const row of x.rows){const line=document.createElement('p');line.className='small';line.textContent=row[0]+' · '+row[1]+' kg × '+row[2]+' 次 × '+row[3]+' 组';div.append(line)}if(x.note){const p=document.createElement('p');p.textContent=x.note;div.append(p)}const edit=document.createElement('button');edit.textContent='编辑';edit.onclick=()=>{woLoad(x);woEl('page-workout').scrollIntoView({behavior:'smooth'})};const del=document.createElement('button');del.textContent='删除';del.onclick=()=>{if(confirm('删除这条训练记录？')){woData=woData.filter(y=>y.id!==x.id);woPersist();woRender();if(woEdit===x.id)woLoad()}};div.append(edit,del);h.append(div)}if(!a.length)h.textContent='该月暂无训练记录。';}
+woEl('woAdd').onclick=()=>woRow();woEl('woNew').onclick=()=>woLoad();woEl('woMonth').onchange=woRender;
+woEl('woSave').onclick=()=>{const date=woEl('woDate').value,area=woEl('woArea').value.trim(),minutes=Number(woEl('woMinutes').value),energy=woEl('woEnergy').value===''?null:Number(woEl('woEnergy').value);const rows=[...woEl('woRows').children].map(r=>[...r.querySelectorAll('input')].map((a,i)=>i?Number(a.value):a.value.trim())).filter(r=>r[0]||r[1]||r[2]);if(!date||!area||!Number.isFinite(minutes)||minutes<0||energy!==null&&(!Number.isFinite(energy)||energy<0)||rows.some(r=>!r[0]||r[1]<0||!Number.isInteger(r[2])||r[2]<1||!Number.isInteger(r[3])||r[3]<1)){woEl('woMessage').textContent='请检查日期、训练部位及各组数据。';return}const id=woEdit||('wo-'+Date.now());const v={id,date,area,minutes,energy,rows,note:woEl('woNote').value};woData=woData.filter(x=>x.id!==id);woData.push(v);woEdit=id;if(woPersist())woEl('woMessage').textContent='已保存训练记录。';woEl('woMonth').value=date.slice(0,7);woRender()};
+woEl('woImport').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const a=JSON.parse(await f.text());if(!Array.isArray(a)||a.some(x=>!x||typeof x.id!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||typeof x.area!=='string'||!Number.isFinite(x.minutes)||x.minutes<0||x.energy!=null&&(!Number.isFinite(x.energy)||x.energy<0)||!Array.isArray(x.rows)||x.rows.some(r=>!Array.isArray(r)||r.length!==4||typeof r[0]!=='string'||r.slice(1).some(n=>!Number.isFinite(n)||n<0))))throw Error('格式不正确');let count=0;for(const x of a)if(!woData.some(y=>y.id===x.id)){woData.push(x);count++}if(woPersist())woEl('woMessage').textContent='已导入 '+count+' 条新记录，重复记录已跳过。';if(a.length)woEl('woMonth').value=a[0].date.slice(0,7);woRender()}catch{woEl('woMessage').textContent='导入失败，请检查 JSON 文件。'}finally{e.target.value=''}};
+woLoad();woEl('woMonth').value=woToday().slice(0,7);woRender();
+const activityDB={"瑜伽与普拉提": [["哈他瑜伽", 2.5], ["流瑜伽", 3.5], ["阿斯汤加瑜伽", 4.0], ["阴瑜伽", 2.0], ["高温瑜伽", 3.0], ["空中瑜伽", 3.0], ["力量瑜伽", 4.0], ["垫上普拉提", 2.8], ["器械普拉提", 3.0], ["Barre 芭蕾塑形", 3.5]], "健身房有氧": [["跑步机平地快走", 4.3], ["跑步机爬坡走", 6.0], ["跑步机慢跑", 7.0], ["跑步机中速跑", 9.0], ["椭圆机", 5.0], ["爬楼机", 9.0], ["室内单车", 6.0], ["动感单车", 8.5], ["划船机", 7.0], ["风阻单车", 8.0]], "力量训练": [["臀腿力量训练", 3.5], ["肩部力量训练", 3.5], ["背部力量训练", 3.5], ["手臂力量训练", 3.5], ["胸部力量训练", 3.5], ["腹部核心训练", 3.8], ["全身器械训练", 3.5], ["自重力量训练", 3.8], ["壶铃循环训练", 6.0], ["高强度力量训练", 6.0]], "团课与功能训练": [["HIIT", 7.0], ["Tabata", 8.0], ["CrossFit", 8.0], ["Body Pump", 5.0], ["Body Combat", 7.5], ["有氧健身操", 4.8], ["踏板操", 6.0], ["TRX", 5.0], ["跳绳", 11.8], ["蹦床健身操", 4.5]], "球类运动": [["网球单打", 8.0], ["网球双打", 6.0], ["羽毛球", 5.5], ["乒乓球", 4.0], ["壁球", 7.3], ["匹克球", 5.5], ["板式网球", 6.0], ["篮球", 6.5], ["足球", 7.0], ["高尔夫", 4.3]], "舞蹈": [["K-pop 舞蹈", 5.0], ["Jazz 爵士舞", 5.0], ["Hip-hop", 6.0], ["Urban Dance", 5.0], ["芭蕾舞", 5.0], ["拉丁舞", 5.5], ["Zumba", 6.5], ["肚皮舞", 4.5], ["钢管舞", 4.5], ["现代舞", 5.0]], "户外运动": [["日常散步", 2.8], ["City Walk", 3.5], ["户外快走", 4.8], ["户外慢跑", 7.5], ["户外中速跑", 9.0], ["徒步", 5.3], ["爬山", 6.5], ["休闲骑行", 4.0], ["公路自行车", 8.0], ["户外攀岩", 8.0]], "水上运动": [["自由泳", 5.8], ["蛙泳", 5.3], ["仰泳", 4.8], ["蝶泳", 13.8], ["水中有氧操", 5.5], ["冲浪", 3.0], ["桨板", 4.0], ["皮划艇", 5.0], ["浮潜", 5.0], ["水肺潜水", 7.0]], "搏击与武术": [["拳击沙袋", 5.8], ["拳击陪练", 7.8], ["泰拳", 8.0], ["踢拳", 7.3], ["跆拳道", 7.3], ["空手道", 7.3], ["巴西柔术", 7.0], ["柔道", 7.3], ["击剑", 6.0], ["太极拳", 3.0]], "休闲及其他": [["双板滑雪", 5.3], ["单板滑雪", 5.3], ["滑冰", 5.5], ["轮滑", 7.0], ["滑板", 5.0], ["马术", 5.5], ["保龄球", 3.0], ["射箭", 4.3], ["室内抱石", 8.0], ["全身拉伸", 2.3]]};
+const ac=woEl('woCat'), ap=woEl('woActivity');
+for(const c of ['全部',...Object.keys(activityDB)])ac.add(new Option(c,c));
+function actRef(){const opt=ap.selectedOptions[0];if(!opt||!opt.value){woEl('woReference').textContent='暂无匹配运动';return}const met=Number(opt.dataset.met);woEl('woReference').textContent='60分钟参考（60kg成年人）：约 '+Math.round(met*63)+' kcal；MET '+met+'。实际消耗因强度、休息和个人情况而异。';}
+function actList(){ap.replaceChildren();const q=woEl('woSearch').value.trim().toLowerCase();for(const [c,rows] of Object.entries(activityDB)){if(ac.value!=='全部'&&ac.value!==c)continue;for(const [n,m] of rows){if(!n.toLowerCase().includes(q))continue;const o=new Option(n,n);o.dataset.met=m;ap.add(o)}}actRef()}
+ac.onchange=actList;woEl('woSearch').oninput=actList;ap.onchange=actRef;woEl('woChoose').onclick=()=>{if(ap.value)woEl('woArea').value=ap.value};actList();
+
+
+var savedTimer;
+function showSaved(){const el=document.getElementById('savedToast');if(!el)return;el.hidden=false;clearTimeout(savedTimer);savedTimer=setTimeout(()=>el.hidden=true,1800)}
+const editionSelect=document.getElementById('editionMode');let editionPref='auto';try{editionPref=localStorage.getItem('wellness-edition')||'auto'}catch{}if(!['auto','day','night'].includes(editionPref))editionPref='auto';editionSelect.value=editionPref;
+function refreshEdition(){const hour=new Date().getHours();const night=editionSelect.value==='night'||(editionSelect.value==='auto'&&(hour>=20||hour<6));document.documentElement.dataset.theme=night?'night':'day';document.getElementById('editionLabel').textContent='THE EVERYDAY EDIT / '+(night?'NIGHT':'DAY')+' EDITION';document.getElementById('editionMark').textContent=night?'☾':'✳';}
+editionSelect.onchange=()=>{try{localStorage.setItem('wellness-edition',editionSelect.value)}catch{}refreshEdition()};refreshEdition();setInterval(refreshEdition,1000);document.addEventListener('visibilitychange',refreshEdition);window.addEventListener('focus',refreshEdition);
+</script>
+</body>
+</html>
