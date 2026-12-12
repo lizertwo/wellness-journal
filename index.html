@@ -97,7 +97,6 @@ body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNa
 .dailyCalories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
 .dailyCalories .total{font-size:clamp(22px,4vw,34px);overflow-wrap:anywhere}
 #menuPortionPreview{margin-bottom:0}
-#woApplyEstimate{margin-top:6px}
 .woEnergyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(45px,1fr));gap:6px}
 .woEnergyDay{display:grid;text-align:center;grid-template-rows:65px auto auto;gap:3px}
 .woEnergyTrack{display:flex;align-items:end;justify-content:center;background:var(--card2);border-radius:4px}
@@ -190,12 +189,12 @@ body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNa
     <form id="form">
       <select id="meal"></select>
       <input id="food" placeholder="具体食物名称" required>
-      <div class="cols"><input id="portion" placeholder="份量（如半杯 / 10根 / 半个）"><input id="kcal" type="number" min="0" step="1" placeholder="热量 kcal" required></div>
+      <div class="cols"><input id="portion" placeholder="份量（如 150 g 或半杯）"><input id="kcal" type="number" min="0" step="1" placeholder="热量 kcal" required></div>
       <details id="foodCalc" class="foodDisclosure foodCalc">
-        <summary>快速热量计算<span class="foodToggle" aria-hidden="true"></span></summary>
-    <div class="cols"><input id="density" type="number" min="0" placeholder="每100克 kcal"><input id="grams" type="number" min="0" placeholder="食用克数"></div>
+        <summary>每 100 克热量<span class="foodToggle" aria-hidden="true"></span></summary>
+    <input id="density" type="number" min="0" step="any" placeholder="每 100 克 kcal" aria-label="每 100 克热量">
     <p id="calc" class="small">输入营养标签和份量</p>
-    <button type="button" id="apply" disabled class="soft">填入热量</button>
+    
       </details>
       <select id="status"><option value="yes">已食用</option><option value="no">计划食用</option></select>
       <div class="actionPair"><button class="primary" type="submit">保存记录</button><button type="button" id="cancel" hidden>取消编辑</button></div>
@@ -245,7 +244,7 @@ body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNa
       <div id="measureCharts" class="cols3"></div></details>
     </section></div>
   <div class="footerNote">热量、BMI 与进度仅用于个人记录和自我管理，不构成医疗建议。</div>
-<div id="page-workout" class="journalPage" hidden><section><h2>Workout Journal.</h2><p class="small">MOVEMENT COLLECTION · 记录实际运动和训练</p><div class="cols"><div><label>运动类别</label><select id="woCat"></select></div><div><label>搜索运动</label><input id="woSearch" placeholder="例如 网球、瑜伽"></div><div><label>选择运动</label><select id="woActivity"></select></div></div><div id="woStrengthBranch" class="strengthBranch cols3" hidden><label>训练部位<select id="woMuscle"></select></label><label>选择动作<select id="woExercise"></select></label><button type="button" class="soft" id="woAddPreset">＋ 加入力量训练</button></div><p class="small" id="woReference" aria-live="polite"></p><button id="woChoose">使用所选运动名称</button><div class="cols"><div><label>训练日期</label><input type="date" id="woDate"></div><div><label>运动名称 / 训练部位</label><input id="woArea" placeholder="例如 网球或臀腿"></div><div><label>训练时长（分钟）</label><input type="number" min="0" id="woMinutes"></div><div><label>参考运动消耗（kcal，选填）</label><input type="number" min="0" id="woEnergy"><button type="button" class="soft" id="woApplyEstimate" disabled>填入估算消耗</button></div></div><p class="small">净运动消耗估算已扣除静息消耗，可按实际情况手动调整。</p><details id="woStrength" class="foodDisclosure" hidden><summary>力量训练<span class="foodToggle" aria-hidden="true"></span></summary><div id="woRows"></div><button type="button" id="woAdd">＋ 自定义动作</button></details><details class="journalFold"><summary>训练备注<span class="foodToggle" aria-hidden="true"></span></summary><textarea id="woNote" rows="2" aria-label="训练备注"></textarea></details><div class="actionPair"><button type="button" class="primary" id="woSave">保存训练</button><button type="button" id="woNew">新建</button></div><p id="woMessage" class="small" role="status"></p></section><section><h2>Training History.</h2><div class="cols"><div><label>按月份筛选</label><input type="month" id="woMonth"></div><div><label>训练统计</label><p id="woStats"></p></div></div><details class="journalFold" open><summary>每日运动消耗<span class="foodToggle" aria-hidden="true"></span></summary><div id="woEnergyChart"></div></details><details class="journalFold"><summary>训练记录<span class="foodToggle" aria-hidden="true"></span></summary><div id="woHistory"></div></details><details class="journalFold"><summary>导入旧运动账本<span class="foodToggle" aria-hidden="true"></span></summary><input id="woImport" type="file" accept=".json,application/json"></details></section></div></main>
+<div id="page-workout" class="journalPage" hidden><section><h2>Workout Journal.</h2><p class="small">MOVEMENT COLLECTION · 记录实际运动和训练</p><div class="cols"><div><label>运动类别</label><select id="woCat"></select></div><div id="woSearchField"><label>搜索运动</label><input id="woSearch" placeholder="例如 网球、瑜伽"></div><div id="woActivityField"><label>选择运动</label><select id="woActivity"></select></div></div><div id="woStrengthBranch" class="strengthBranch cols3" hidden><label>训练部位<select id="woMuscle"></select></label><label>选择动作<select id="woExercise"></select></label><button type="button" class="soft" id="woAddPreset">＋ 加入力量训练</button></div><p class="small" id="woReference" aria-live="polite"></p><div class="cols"><div><label>训练日期</label><input type="date" id="woDate"></div><div id="woAreaField"><label>运动名称</label><input id="woArea" placeholder="例如 网球或臀腿"></div><div><label>训练时长（分钟）</label><input type="number" min="0" id="woMinutes"></div><div><label>参考运动消耗（kcal，选填）</label><input type="number" min="0" id="woEnergy"></div></div><p class="small">净运动消耗估算已扣除静息消耗，可按实际情况手动调整。</p><details id="woStrength" class="foodDisclosure" hidden><summary>力量训练<span class="foodToggle" aria-hidden="true"></span></summary><div id="woRows"></div><button type="button" id="woAdd">＋ 自定义动作</button></details><details class="journalFold"><summary>训练备注<span class="foodToggle" aria-hidden="true"></span></summary><textarea id="woNote" rows="2" aria-label="训练备注"></textarea></details><div class="actionPair"><button type="button" class="primary" id="woSave">保存训练</button><button type="button" id="woNew">新建</button></div><p id="woMessage" class="small" role="status"></p></section><section><h2>Training History.</h2><div class="cols"><div><label>按月份筛选</label><input type="month" id="woMonth"></div><div><label>训练统计</label><p id="woStats"></p></div></div><details class="journalFold" open><summary>每日运动消耗<span class="foodToggle" aria-hidden="true"></span></summary><div id="woEnergyChart"></div></details><details class="journalFold"><summary>训练记录<span class="foodToggle" aria-hidden="true"></span></summary><div id="woHistory"></div></details><details class="journalFold"><summary>导入旧运动账本<span class="foodToggle" aria-hidden="true"></span></summary><input id="woImport" type="file" accept=".json,application/json"></details></section></div></main>
 <script>
 const $=id=>document.getElementById(id), meals=['早餐','午餐','下午茶','晚餐','夜宵','饮品'];
 const seed={records:{},notes:{},weights:{},profile:{height:'',currentWeight:'',goalWeight:''},targetHistory:{},startWeight:''};
@@ -256,7 +255,8 @@ const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const sum=a=>a.reduce((s,r)=>s+r.kcal,0), rows=()=>data.records[day]||[];
 function save(){try{localStorage.setItem('diet-v1',JSON.stringify(data));showSaved()}catch{alert('浏览器存储不可用，请导出备份')}}
 function el(tag,text,cls){let e=document.createElement(tag); if(text!==undefined&&text!==null)e.textContent=text; if(cls)e.className=cls; return e}
-function reset(){edit=-1; $('foodCalc').open=false; $('density').value=''; $('grams').value=''; updateFoodCalc(); $('form').reset(); $('formTitle').textContent='添加饮食'; $('cancel').hidden=true}
+let autoFoodCalories=null;
+function reset(){edit=-1; autoFoodCalories=null; $('foodCalc').open=false; $('form').reset(); refreshFoodCalories(false); $('formTitle').textContent='添加饮食'; $('cancel').hidden=true}
 const measureFields=[['measureChest','胸围'],['measureWaist','腰围'],['measureHip','臀围']];
 function workoutTotal(date){
   return woData.reduce((total,workout)=>workout?.date===date && Number.isFinite(workout.energy) && workout.energy>=0 ? total+workout.energy : total,0);
@@ -429,7 +429,7 @@ function render(){renderWeight();
     rows().forEach((r,i)=>{ if(r.meal!==m) return; found=true; let line=el('div','', 'entry'), check=document.createElement('input'); check.type='checkbox'; check.checked=r.done; check.setAttribute('aria-label','已食用'); check.onchange=()=>{r.done=check.checked; save(); render()};
       let info=el('div',r.food); info.append(document.createElement('br'), el('small',(r.portion||'未填写份量')+' · '+(r.done?'已食用':'计划')));
       let kcal=el('span',r.kcal+' kcal'), b=el('button','编辑'), del=el('button','删除');
-      b.onclick=()=>{ edit=i; $('meal').value=r.meal; $('food').value=r.food; $('portion').value=r.portion; $('kcal').value=r.kcal; $('status').value=r.done?'yes':'no'; $('formTitle').textContent='编辑饮食'; $('cancel').hidden=false; openFoodEditor()};
+      b.onclick=()=>{ edit=i; $('meal').value=r.meal; $('food').value=r.food; $('portion').value=r.portion; $('kcal').value=r.kcal; autoFoodCalories=null; $('density').value=r.density??''; refreshFoodCalories(false); $('status').value=r.done?'yes':'no'; $('formTitle').textContent='编辑饮食'; $('cancel').hidden=false; openFoodEditor()};
       del.onclick=()=>{ if(confirm('删除这条记录？')){ rows().splice(i,1); reset(); save(); render() }};
       line.append(check,info,kcal,b,del); $('meals').append(line);
     });
@@ -441,7 +441,7 @@ function render(){renderWeight();
   });
 }
 meals.forEach(m=>$('meal').append(el('option',m)));
-$('form').onsubmit=e=>{e.preventDefault(); let r={meal:$('meal').value,food:$('food').value.trim(),portion:$('portion').value.trim(),kcal:Number($('kcal').value),done:$('status').value==='yes'}; if(!r.food||!Number.isFinite(r.kcal)||r.kcal<0)return; data.records[day]??=[]; if(edit<0) rows().push(r); else rows()[edit]=r; save(); closeFoodEditor(); render()};
+$('form').onsubmit=e=>{e.preventDefault(); let r={meal:$('meal').value,food:$('food').value.trim(),portion:$('portion').value.trim(),kcal:Number($('kcal').value),done:$('status').value==='yes',density:$('density').value===''?null:Number($('density').value)}; if(!r.food||!Number.isFinite(r.kcal)||r.kcal<0)return; data.records[day]??=[]; if(edit<0) rows().push(r); else rows()[edit]=r; save(); closeFoodEditor(); render()};
 $('cancel').onclick=closeFoodEditor;
 function openFoodEditor(){
   $('foodEditor').open=true;
@@ -457,20 +457,23 @@ $('prev').onclick=()=>{view.setMonth(view.getMonth()-1); render()};
 $('next').onclick=()=>{view.setMonth(view.getMonth()+1); render()};
 $('picker').onchange=e=>{if(e.target.value) selectDay(e.target.value)};
 $('note').oninput=e=>{data.notes[day]=e.target.value; save()};
-function calc(){let a=$('density').value,b=$('grams').value; return a!==''&&b!==''&&Number(a)>=0&&Number(b)>=0?Math.round(Number(a)*Number(b)/100):null}
-function updateFoodCalc(){
-  const kcal=calc();
-  $('calc').textContent=kcal===null?'输入营养标签和份量':kcal+' kcal';
-  $('apply').disabled=kcal===null;
+function refreshFoodCalories(fill=true){
+  const portion=$('portion').value.trim().match(/^(?:约\s*)?(\d+(?:\.\d+)?)\s*(?:g|克)?$/i);
+  const known=menuIdeas.find(item=>item[1].toLowerCase()===$('food').value.trim().toLowerCase());
+  const input=$('density').value;
+  const density=input===''?known?.[2]:Number(input);
+  const kcal=portion && Number.isFinite(density) && density>=0 ? Math.round(Number(portion[1])*density/100) : null;
+  $('calc').textContent=kcal!==null ? '按 '+density+' kcal / 100 g 估算：'+kcal+' kcal'
+    : '在份量栏输入克数。自定义食物可在这里填写营养标签，也可直接填写热量。';
+  if(!fill)return;
+  const field=$('kcal');
+  if(kcal!==null){field.value=kcal;autoFoodCalories=kcal;}
+  else if(autoFoodCalories!==null && Number(field.value)===autoFoodCalories){field.value='';autoFoodCalories=null;}
 }
-for(const id of ['density','grams']) $(id).oninput=updateFoodCalc;
-$('apply').onclick=()=>{
-  const kcal=calc();
-  if(kcal===null)return;
-  $('kcal').value=kcal;
-  $('foodCalc').open=false;
-  $('kcal').focus();
-};
+$('portion').oninput=()=>refreshFoodCalories();
+$('density').oninput=()=>refreshFoodCalories();
+$('food').oninput=()=>{$('density').value='';refreshFoodCalories();};
+$('kcal').oninput=()=>{autoFoodCalories=null;};
 function download(name,content,type){let u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a'); a.href=u; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function targetValue(){let v=Number($('target').value); if(!$('target').value||!Number.isSafeInteger(v)||v<=0){alert('请输入有效的正整数热量参考值'); return null} return v}
 $('saveTarget').onclick=()=>{let v=targetValue(); if(v!==null) changeTarget(v)};
@@ -504,7 +507,7 @@ $('menuFill').onclick=()=>{
   $('meal').value='午餐';
   $('food').value=menuCurrent[1];
   $('portion').value='约 '+menuCurrent[3]+' g';
-  $('kcal').value=recommendationCalories(menuCurrent);
+  refreshFoodCalories();
   $('status').value='no';
   openFoodEditor();
 };
@@ -518,7 +521,6 @@ window.addEventListener('popstate',()=>openPage(location.hash.slice(1)||'home',f
 const woKey='diet-workout-v1';let woData=[];try{const v=JSON.parse(localStorage.getItem(woKey)||'[]');if(Array.isArray(v))woData=v;}catch{}let woEdit=null;
 render();
 const strengthCatalog={"背部":["坐姿划船","坐姿绳索划船","高位下拉","宽握高位下拉","窄握高位下拉","引体向上","辅助引体向上","杠铃俯身划船","单臂哑铃划船","胸托哑铃划船","T 杠划船","器械高位划船","直臂下拉","绳索面拉","俯身反向飞鸟"],"臀腿":["腿举","哈克深蹲","杠铃深蹲","前蹲","高脚杯深蹲","保加利亚分腿蹲","反向箭步蹲","行走箭步蹲","哑铃登阶","器械臀推","杠铃臀推","臀桥","罗马尼亚硬拉","传统硬拉","相扑硬拉","壶铃摆动","腿屈伸","坐姿腿弯举","俯卧腿弯举","髋外展","髋内收","绳索后踢腿","站姿提踵","坐姿提踵"],"胸部":["杠铃卧推","哑铃卧推","上斜哑铃卧推","器械推胸","上斜器械推胸","蝴蝶机夹胸","绳索夹胸","哑铃飞鸟","俯卧撑","双杠臂屈伸"],"肩部":["哑铃肩推","杠铃推举","器械推肩","阿诺德推举","哑铃侧平举","绳索侧平举","哑铃前平举","反向蝴蝶机飞鸟","绳索面拉","哑铃耸肩"],"手臂":["哑铃弯举","杠铃弯举","锤式弯举","牧师凳弯举","绳索弯举","绳索下压","反握绳索下压","过顶绳索臂屈伸","仰卧臂屈伸","窄握卧推","腕弯举"],"核心":["平板支撑","侧平板支撑","死虫式","鸟狗式","卷腹","绳索卷腹","反向卷腹","悬垂举腿","帕洛夫推举","俄罗斯转体","健腹轮","农夫行走"]};
-const strengthParts={'臀腿力量训练':'臀腿','肩部力量训练':'肩部','背部力量训练':'背部','手臂力量训练':'手臂','胸部力量训练':'胸部','腹部核心训练':'核心'};
 const woEl=id=>document.getElementById(id);function woToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function woPersist(){try{localStorage.setItem(woKey,JSON.stringify(woData));renderDailyBalance();renderHome();showSaved();return true}catch{woEl('woMessage').textContent='保存失败：浏览器存储不可用';return false}}
 function woRow(v=['','','',1]){const r=document.createElement('div');r.className='woRow';const labels=['动作名称','重量 kg','次数/组','组数'];v.forEach((x,i)=>{const a=document.createElement('input');a.type=i?'number':'text';a.placeholder=labels[i];if(i===0)a.setAttribute('list','woMovementNames');a.setAttribute('aria-label',labels[i]);a.value=x;if(i){a.min=i===1?'0':'1';a.step=i===1?'any':'1'}r.append(a)});const b=document.createElement('button');b.textContent='删除';b.onclick=()=>r.remove();r.append(b);woEl('woRows').append(r);}
@@ -547,9 +549,9 @@ function renderWorkoutEnergy(month){
   }
   host.append(grid);
 }
-function woRender(){renderWorkoutEnergy(woEl('woMonth').value);const m=woEl('woMonth').value, a=woData.filter(x=>!m||x.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date));woEl('woStats').textContent=a.length+' 次训练 · '+a.reduce((n,x)=>n+(x.minutes||0),0)+' 分钟';const h=woEl('woHistory');h.replaceChildren();for(const x of a){const div=document.createElement('div');div.className='woHistoryItem';const title=document.createElement('h3');title.textContent=x.date+' · '+x.area;div.append(title);const p=document.createElement('p');p.textContent=x.minutes+' 分钟'+(x.energy==null?'':' · 参考消耗 '+x.energy+' kcal');div.append(p);for(const row of x.rows){const line=document.createElement('p');line.className='small';line.textContent=row[0]+' · '+row[1]+' kg × '+row[2]+' 次 × '+row[3]+' 组';div.append(line)}if(x.note){const p=document.createElement('p');p.textContent=x.note;div.append(p)}const edit=document.createElement('button');edit.textContent='编辑';edit.onclick=()=>{woLoad(x);ac.value=x.rows.length?'力量训练':'全部';actList();if(x.rows.length)woEl('woStrength').open=true;woEl('page-workout').scrollIntoView({behavior:'smooth'})};const del=document.createElement('button');del.textContent='删除';del.onclick=()=>{if(confirm('删除这条训练记录？')){woData=woData.filter(y=>y.id!==x.id);woPersist();woRender();if(woEdit===x.id)woLoad()}};div.append(edit,del);h.append(div)}if(!a.length)h.textContent='该月暂无训练记录。';}
-woEl('woNew').onclick=()=>{woLoad();ac.value='全部';woEl('woStrength').open=false;actList();};woEl('woMonth').onchange=woRender;
-woEl('woSave').onclick=()=>{const date=woEl('woDate').value,area=woEl('woArea').value.trim(),minutes=Number(woEl('woMinutes').value),energy=woEl('woEnergy').value===''?null:Number(woEl('woEnergy').value);const rows=[...woEl('woRows').children].map(r=>[...r.querySelectorAll('input')].map((a,i)=>i?Number(a.value):a.value.trim())).filter(r=>r[0]||r[1]||r[2]);if(!date||!area||!Number.isFinite(minutes)||minutes<0||energy!==null&&(!Number.isFinite(energy)||energy<0)||rows.some(r=>!r[0]||r[1]<0||!Number.isInteger(r[2])||r[2]<1||!Number.isInteger(r[3])||r[3]<1)){woEl('woMessage').textContent='请检查日期、训练部位及各组数据。';return}const id=woEdit||('wo-'+Date.now());const v={id,date,area,minutes,energy,rows,note:woEl('woNote').value};woData=woData.filter(x=>x.id!==id);woData.push(v);woEdit=id;if(woPersist())woEl('woMessage').textContent='已保存训练记录。';woEl('woMonth').value=date.slice(0,7);woRender()};
+function woRender(){renderWorkoutEnergy(woEl('woMonth').value);const m=woEl('woMonth').value, a=woData.filter(x=>!m||x.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date));woEl('woStats').textContent=a.length+' 次训练 · '+a.reduce((n,x)=>n+(x.minutes||0),0)+' 分钟';const h=woEl('woHistory');h.replaceChildren();for(const x of a){const div=document.createElement('div');div.className='woHistoryItem';const title=document.createElement('h3');title.textContent=x.date+' · '+x.area;div.append(title);const p=document.createElement('p');p.textContent=x.minutes+' 分钟'+(x.energy==null?'':' · 参考消耗 '+x.energy+' kcal');div.append(p);for(const row of x.rows){const line=document.createElement('p');line.className='small';line.textContent=row[0]+' · '+row[1]+' kg × '+row[2]+' 次 × '+row[3]+' 组';div.append(line)}if(x.note){const p=document.createElement('p');p.textContent=x.note;div.append(p)}const edit=document.createElement('button');edit.textContent='编辑';edit.onclick=()=>{woLoad(x);autoWorkoutCalories=null;ac.value=x.rows.length?'力量训练':'全部';actList();if(!x.rows.length){const matching=[...ap.options].find(option=>option.value===x.area);if(matching)ap.value=matching.value;else ap.selectedIndex=-1;syncStrength();actRef();}if(x.rows.length)woEl('woStrength').open=true;woEl('page-workout').scrollIntoView({behavior:'smooth'})};const del=document.createElement('button');del.textContent='删除';del.onclick=()=>{if(confirm('删除这条训练记录？')){woData=woData.filter(y=>y.id!==x.id);woPersist();woRender();if(woEdit===x.id)woLoad()}};div.append(edit,del);h.append(div)}if(!a.length)h.textContent='该月暂无训练记录。';}
+woEl('woNew').onclick=()=>{woLoad();autoWorkoutCalories=null;ac.value='全部';woEl('woStrength').open=false;actList();};woEl('woMonth').onchange=woRender;
+woEl('woSave').onclick=()=>{const date=woEl('woDate').value,area=woEl('woStrength').hidden ? (woEl('woArea').value.trim()||ap.value) : (woEdit && woEl('woArea').value.trim() || muscle.value+'力量训练'),minutes=Number(woEl('woMinutes').value),energy=woEl('woEnergy').value===''?null:Number(woEl('woEnergy').value);const rows=[...woEl('woRows').children].map(r=>[...r.querySelectorAll('input')].map((a,i)=>i?Number(a.value):a.value.trim())).filter(r=>r[0]||r[1]||r[2]);if(!date||!area||!Number.isFinite(minutes)||minutes<0||energy!==null&&(!Number.isFinite(energy)||energy<0)||rows.some(r=>!r[0]||r[1]<0||!Number.isInteger(r[2])||r[2]<1||!Number.isInteger(r[3])||r[3]<1)){woEl('woMessage').textContent='请检查日期、训练部位及各组数据。';return}const id=woEdit||('wo-'+Date.now());const v={id,date,area,minutes,energy,rows,note:woEl('woNote').value};woData=woData.filter(x=>x.id!==id);woData.push(v);woEdit=id;if(woPersist())woEl('woMessage').textContent='已保存训练记录。';woEl('woMonth').value=date.slice(0,7);woRender()};
 woEl('woImport').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const a=JSON.parse(await f.text());if(!Array.isArray(a)||a.some(x=>!x||typeof x.id!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||typeof x.area!=='string'||!Number.isFinite(x.minutes)||x.minutes<0||x.energy!=null&&(!Number.isFinite(x.energy)||x.energy<0)||!Array.isArray(x.rows)||x.rows.some(r=>!Array.isArray(r)||r.length!==4||typeof r[0]!=='string'||r.slice(1).some(n=>!Number.isFinite(n)||n<0))))throw Error('格式不正确');let count=0;for(const x of a)if(!woData.some(y=>y.id===x.id)){woData.push(x);count++}if(woPersist())woEl('woMessage').textContent='已导入 '+count+' 条新记录，重复记录已跳过。';if(a.length)woEl('woMonth').value=a[0].date.slice(0,7);woRender()}catch{woEl('woMessage').textContent='导入失败，请检查 JSON 文件。'}finally{e.target.value=''}};
 woLoad();woEl('woMonth').value=woToday().slice(0,7);woRender();
 const activityDB={"瑜伽与普拉提": [["哈他瑜伽", 2.5], ["流瑜伽", 3.5], ["阿斯汤加瑜伽", 4.0], ["阴瑜伽", 2.0], ["高温瑜伽", 3.0], ["空中瑜伽", 3.0], ["力量瑜伽", 4.0], ["垫上普拉提", 2.8], ["器械普拉提", 3.0], ["Barre 芭蕾塑形", 3.5]], "健身房有氧": [["跑步机平地快走", 4.3], ["跑步机爬坡走", 6.0], ["跑步机慢跑", 7.0], ["跑步机中速跑", 9.0], ["椭圆机", 5.0], ["爬楼机", 9.0], ["室内单车", 6.0], ["动感单车", 8.5], ["划船机", 7.0], ["风阻单车", 8.0]], "力量训练": [["臀腿力量训练", 3.5], ["肩部力量训练", 3.5], ["背部力量训练", 3.5], ["手臂力量训练", 3.5], ["胸部力量训练", 3.5], ["腹部核心训练", 3.8], ["全身器械训练", 3.5], ["自重力量训练", 3.8], ["壶铃循环训练", 6.0], ["高强度力量训练", 6.0]], "团课与功能训练": [["HIIT", 7.0], ["Tabata", 8.0], ["CrossFit", 8.0], ["Body Pump", 5.0], ["Body Combat", 7.5], ["有氧健身操", 4.8], ["踏板操", 6.0], ["TRX", 5.0], ["跳绳", 11.8], ["蹦床健身操", 4.5]], "球类运动": [["网球单打", 8.0], ["网球双打", 6.0], ["羽毛球", 5.5], ["乒乓球", 4.0], ["壁球", 7.3], ["匹克球", 5.5], ["板式网球", 6.0], ["篮球", 6.5], ["足球", 7.0], ["高尔夫", 4.3]], "舞蹈": [["K-pop 舞蹈", 5.0], ["Jazz 爵士舞", 5.0], ["Hip-hop", 6.0], ["Urban Dance", 5.0], ["芭蕾舞", 5.0], ["拉丁舞", 5.5], ["Zumba", 6.5], ["肚皮舞", 4.5], ["钢管舞", 4.5], ["现代舞", 5.0]], "户外运动": [["日常散步", 2.8], ["City Walk", 3.5], ["户外快走", 4.8], ["户外慢跑", 7.5], ["户外中速跑", 9.0], ["徒步", 5.3], ["爬山", 6.5], ["休闲骑行", 4.0], ["公路自行车", 8.0], ["户外攀岩", 8.0]], "水上运动": [["自由泳", 5.8], ["蛙泳", 5.3], ["仰泳", 4.8], ["蝶泳", 13.8], ["水中有氧操", 5.5], ["冲浪", 3.0], ["桨板", 4.0], ["皮划艇", 5.0], ["浮潜", 5.0], ["水肺潜水", 7.0]], "搏击与武术": [["拳击沙袋", 5.8], ["拳击陪练", 7.8], ["泰拳", 8.0], ["踢拳", 7.3], ["跆拳道", 7.3], ["空手道", 7.3], ["巴西柔术", 7.0], ["柔道", 7.3], ["击剑", 6.0], ["太极拳", 3.0]], "休闲及其他": [["双板滑雪", 5.3], ["单板滑雪", 5.3], ["滑冰", 5.5], ["轮滑", 7.0], ["滑板", 5.0], ["马术", 5.5], ["保龄球", 3.0], ["射箭", 4.3], ["室内抱石", 8.0], ["全身拉伸", 2.3]]};
@@ -564,8 +566,9 @@ function syncStrength(){
   const strength=ac.value==='力量训练'||ap.selectedOptions[0]?.dataset.category==='力量训练';
   woEl('woStrengthBranch').hidden=!strength;
   woEl('woStrength').hidden=!strength;
-  const part=strengthParts[ap.value];
-  if(part)muscle.value=part;
+  woEl('woSearchField').hidden=ac.value==='力量训练';
+  woEl('woActivityField').hidden=ac.value==='力量训练';
+  woEl('woAreaField').hidden=strength;
   listExercises();
 }
 muscle.onchange=listExercises;
@@ -578,30 +581,39 @@ woEl('woAdd').onclick=()=>{woRow();woEl('woStrength').open=true;};
 for(const c of ['全部',...Object.keys(activityDB)])ac.add(new Option(c,c));
 function workoutEstimate(){
   const choice=ap.selectedOptions[0];
-  if(!choice?.value)return null;
+  const strength=!woEl('woStrength').hidden;
+  if(!strength && (!choice?.value || (woEl('woArea').value.trim() && woEl('woArea').value.trim()!==choice.value)))return null;
   const date=woEl('woDate').value;
   const measuredDate=Object.keys(data.weights||{}).filter(d=>d<=date && Number(data.weights[d])>0).sort().pop();
   const weight=Number((measuredDate && data.weights[measuredDate]) || data.profile.currentWeight) || 57;
-  const met=Number(choice.dataset.met);
+  const met=strength?3.5:Number(choice.dataset.met);
   const minutes=Number(woEl('woMinutes').value);
   return {weight,met,minutes,energy:minutes>0?Math.round(Math.max(0,met-1)*weight*minutes/60):null};
 }
-function actRef(){
+let autoWorkoutCalories=null;
+function actRef(fill=false){
   const result=workoutEstimate();
-  woEl('woApplyEstimate').disabled=result?.energy==null;
   woEl('woReference').textContent=!result?'暂无匹配运动':result.energy==null
-    ? '按 '+result.weight+' kg 估算（MET '+result.met+'）。输入训练分钟数查看净运动消耗。'
-    : '按 '+result.weight+' kg 和 '+result.minutes+' 分钟估算，净运动消耗约 '+result.energy+' kcal（MET '+result.met+'）。';
+    ? '输入训练分钟数后自动估算净运动消耗。'
+    : '按 '+result.weight+' kg · MET '+result.met+' 估算，净运动消耗约 '+result.energy+' kcal。';
+  if(!fill)return;
+  const field=woEl('woEnergy');
+  if(result?.energy!=null){field.value=result.energy;autoWorkoutCalories=result.energy;}
+  else if(autoWorkoutCalories!==null && Number(field.value)===autoWorkoutCalories){field.value='';autoWorkoutCalories=null;}
 }
-woEl('woApplyEstimate').onclick=()=>{
-  const result=workoutEstimate();
-  if(result?.energy==null)return;
-  if(!woEl('woArea').value.trim())woEl('woArea').value=ap.value;
-  woEl('woEnergy').value=result.energy;
-};
-for(const id of ['woMinutes','woDate'])woEl(id).addEventListener('input',actRef);
-function actList(){ap.replaceChildren();const q=woEl('woSearch').value.trim().toLowerCase();for(const [c,rows] of Object.entries(activityDB)){if(ac.value!=='全部'&&ac.value!==c)continue;for(const [n,m] of rows){if(!n.toLowerCase().includes(q))continue;const o=new Option(n,n);o.dataset.met=m;o.dataset.category=c;ap.add(o)}}syncStrength();actRef()}
-ac.onchange=actList;woEl('woSearch').oninput=actList;ap.onchange=()=>{syncStrength();actRef();};woEl('woChoose').onclick=()=>{if(ap.value)woEl('woArea').value=ap.value};actList();
+for(const id of ['woMinutes','woDate'])woEl(id).addEventListener('input',()=>actRef(true));
+woEl('woEnergy').oninput=()=>{autoWorkoutCalories=null;};
+woEl('woArea').oninput=()=>actRef(true);
+function actList(){const previous=ap.value;ap.replaceChildren(new Option('请选择运动',''));const q=woEl('woSearch').value.trim().toLowerCase();for(const [c,rows] of Object.entries(activityDB)){if(ac.value!=='全部'&&ac.value!==c)continue;for(const [n,m] of rows){if(!n.toLowerCase().includes(q))continue;const o=new Option(n,n);o.dataset.met=m;o.dataset.category=c;ap.add(o)}}if([...ap.options].some(option=>option.value===previous))ap.value=previous;syncStrength();actRef()}
+function useWorkoutSelection(){
+  syncStrength();
+  if(!woEl('woAreaField').hidden)woEl('woArea').value=ap.value;
+  actRef(true);
+}
+ac.onchange=()=>{actList();useWorkoutSelection();};
+woEl('woSearch').oninput=actList;
+ap.onchange=useWorkoutSelection;
+actList();
 
 
 var savedTimer;
