@@ -102,6 +102,34 @@ body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNa
 .woEnergyDay{display:grid;text-align:center;grid-template-rows:65px auto auto;gap:3px}
 .woEnergyTrack{display:flex;align-items:end;justify-content:center;background:var(--card2);border-radius:4px}
 .woEnergyBar{width:70%;min-height:2px;background:var(--accent);border-radius:3px 3px 0 0}
+.hero:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,245px);gap:20px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:24px;background:var(--card)}
+.hero .editionMark{display:none}
+.homeTodo{border-left:1px solid var(--line);padding-left:14px;min-width:0}
+.homeTodo h2{font:600 15px system-ui}
+.homeTodo ul{margin:6px 0;padding:0;list-style:none}
+.homeTodo li{display:flex;align-items:center;gap:4px}
+.homeTodo li label{flex:1;min-width:0;display:flex;align-items:center;gap:5px}
+.homeTodo li label span{overflow-wrap:anywhere}
+.homeTodo li input:checked+span{text-decoration:line-through;color:var(--muted)}
+.homeTodo li button{padding:1px 5px;font-size:12px}
+.homeTodo time{font-size:11px;color:var(--muted)}
+#todoForm{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+#todoForm input,#todoForm select,#todoForm button{padding:5px;font-size:12px}
+#todoName{width:100%}#todoAdd summary{cursor:pointer}
+.homeTile{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:var(--card);min-width:0;overflow:hidden}
+.homeTile .homeCard{border:0;width:100%;min-height:112px;padding:12px 16px}
+.homeTile .homeCard strong{margin:0 44px 5px 0;font-size:clamp(20px,4vw,32px)}
+.homeTile .homeCard:hover{transform:none}
+.homeWidget{padding:12px 14px;margin:0}
+.homeFood{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.homeRing{background:conic-gradient(var(--green) var(--progress,0%),var(--line) 0);width:82px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.homeRing span{border-radius:50%;background:var(--card);width:65px;aspect-ratio:1;display:grid;place-items:center;text-align:center;font-size:12px}
+#homeWeightForm input{width:90px}#homeWeightForm .line{margin:4px 0}
+#measureForm{display:grid;gap:8px;margin-bottom:12px}#measureForm input{width:100%;display:block}
+.measureChart{padding:10px;background:var(--card2);border:1px solid var(--line);border-radius:7px}
+.measureChart svg{width:100%;display:block}
+@media(max-width:650px){.hero:not([hidden]){grid-template-columns:1fr;gap:14px}.homeTodo{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}}
+@media(max-width:380px){.homeGrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -116,8 +144,20 @@ body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNa
 <span class="tag">我从容地照顾自己</span><span class="tag">我信任身体的感受</span><span class="tag">我享受每一餐</span><span class="tag">我有自己的节奏</span></div>
       </div>
     </div>
+    <aside class="homeTodo" aria-labelledby="todoTitle">
+      <div class="line between"><h2 id="todoTitle">今日待办</h2><small id="todoCount" aria-live="polite"></small></div>
+      <ul id="todoList"></ul>
+      <details id="todoAdd"><summary>＋ 添加待办</summary>
+        <form id="todoForm">
+          <select id="todoKind" aria-label="类型"><option>运动</option><option>饭局</option></select>
+          <input id="todoName" placeholder="待办名称" aria-label="待办名称" required maxlength="80">
+          <input id="todoTime" type="time" aria-label="时间">
+          <button class="primary">添加</button>
+        </form>
+      </details>
+    </aside>
   </header>
-<nav hidden class="journalNav" aria-label="账本分类"><button data-page="home" aria-pressed="false">← Home<small>返回首页</small></button><button data-page="food" aria-pressed="false">Food Journal<small>饮食档案</small></button><button data-page="body" aria-pressed="false">Body Data<small>身体数据</small></button><button data-page="profile" aria-pressed="false">Personal Profile<small>减脂档案</small></button><button data-page="workout" aria-pressed="false">Workout Journal<small>运动账本</small></button></nav><div id="page-home" class="journalPage"><div class="homeIntro"><span>YOUR SPACE, YOUR PACE.</span><h2>Make time for yourself.</h2><p>选择今天想记录的生活片段。</p></div><div class="homeGrid"><button type="button" class="homeCard" data-entry="food"><span class="tileIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 3v18M16 3v6a3 3 0 0 0 6 0V3M5 3v18M2 3v6a3 3 0 0 0 6 0V3"/></svg></span><span class="num">/ 01</span><strong>Food Journal.</strong><span class="zh">饮食档案</span><span class="desc">发现美食灵感 · 记录日常饮食</span><span class="arrow" aria-hidden="true">↗</span></button><button type="button" class="homeCard" data-entry="body"><span class="tileIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg></span><span class="num">/ 02</span><strong>Body Data.</strong><span class="zh">身体数据</span><span class="desc">身体测量 · 历史趋势</span><span class="arrow" aria-hidden="true">↗</span></button><button type="button" class="homeCard" data-entry="profile"><span class="tileIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span class="num">/ 03</span><strong>Personal Profile.</strong><span class="zh">个人档案</span><span class="desc">个人设置 · 日常健康参考</span><span class="arrow" aria-hidden="true">↗</span></button><button type="button" class="homeCard" data-entry="workout"><span class="tileIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><span class="num">/ 04</span><strong>Workout Journal.</strong><span class="zh">运动账本</span><span class="desc">探索运动方式 · 记录每次训练</span><span class="arrow" aria-hidden="true">↗</span></button></div><div class="homeFoot"><span>THE WELLNESS JOURNAL / 2026</span><span>NOURISH. MOVE. LIVE.</span></div></div><div id="page-food" class="journalPage" hidden><section id="menuIdeas"><div class="line between"><h2>Today's Recommendations.</h2><select id="menuTaste" aria-label="菜系"></select></div><div class="quoteBox"><h2 id="menuName" style="margin-top:10px"></h2><p id="menuPortionPreview" aria-live="polite"></p></div><div class="line" style="margin:12px 0"><button class="primary" id="menuNext">Shuffle · 换一道</button></div><button type="button" class="soft" id="menuFill">填入账本</button></section><section>
+<nav hidden class="journalNav" aria-label="账本分类"><button data-page="home" aria-pressed="false">← Home<small>返回首页</small></button><button data-page="food" aria-pressed="false">Food Journal<small>饮食档案</small></button><button data-page="body" aria-pressed="false">Body Data<small>身体数据</small></button><button data-page="profile" aria-pressed="false">Personal Profile<small>减脂档案</small></button><button data-page="workout" aria-pressed="false">Workout Journal<small>运动账本</small></button></nav><div id="page-home" class="journalPage"><div class="homeIntro"><span>YOUR SPACE, YOUR PACE.</span><h2>Make time for yourself.</h2><p>选择今天想记录的生活片段。</p></div><div class="homeGrid"><article class="homeTile" data-tile="food"><button type="button" class="homeCard" data-entry="food"><span class="tileIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 3v18M16 3v6a3 3 0 0 0 6 0V3M5 3v18M2 3v6a3 3 0 0 0 6 0V3"/></svg></span><strong>Food Journal.</strong><span class="zh">饮食档案</span><span class="arrow" aria-hidden="true">↗</span></button><div class="homeWidget homeFood"><div id="homeRing" class="homeRing"><span id="homeEaten"></span></div><div><small>今日已摄入</small><p id="homeBalance"></p></div></div></article><article class="homeTile" data-tile="body"><button type="button" class="homeCard" data-entry="body"><span class="tileIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg></span><strong>Body Data.</strong><span class="zh">身体数据</span><span class="arrow" aria-hidden="true">↗</span></button><form id="homeWeightForm" class="homeWidget"><label for="homeWeight">今日体重（kg）</label><div class="line"><input id="homeWeight" type="number" min="1" max="300" step="0.1" required placeholder="kg"><button class="primary">记录</button></div><output id="homeWeightStatus" class="small" aria-live="polite"></output></form></article><article class="homeTile" data-tile="workout"><button type="button" class="homeCard" data-entry="workout"><span class="tileIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></span><strong>Workout Journal.</strong><span class="zh">运动账本</span><span class="arrow" aria-hidden="true">↗</span></button><p id="homeWorkout" class="homeWidget"></p></article><article class="homeTile" data-tile="profile"><button type="button" class="homeCard" data-entry="profile"><span class="tileIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><strong>Personal Profile.</strong><span class="zh">个人档案</span><span class="arrow" aria-hidden="true">↗</span></button><p id="homeMeasures" class="homeWidget"></p></article></div><div class="homeFoot"><span>THE WELLNESS JOURNAL / 2026</span><span>NOURISH. MOVE. LIVE.</span></div></div><div id="page-food" class="journalPage" hidden><section id="menuIdeas"><div class="line between"><h2>Today's Recommendations.</h2><select id="menuTaste" aria-label="菜系"></select></div><div class="quoteBox"><h2 id="menuName" style="margin-top:10px"></h2><p id="menuPortionPreview" aria-live="polite"></p></div><div class="line" style="margin:12px 0"><button class="primary" id="menuNext">Shuffle · 换一道</button></div><button type="button" class="soft" id="menuFill">填入账本</button></section><section>
     <div class="line between"><button id="prev">‹</button><h2 id="month"></h2><button id="next">›</button></div>
     <div class="calendar" id="calendar"></div>
   </section><section>
@@ -175,7 +215,20 @@ body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNa
       </div>
       <p class="small">每日参考值从今天起生效。</p>
       <p id="targetSummary" class="small"></p>
-    </div></section></div>
+    </div></section>
+    <section><h2>三围记录</h2>
+      <form id="measureForm">
+        <div class="cols"><label>日期 <input id="measureDate" type="date" required></label></div>
+        <div class="cols3">
+          <label>胸围（cm） <input id="measureChest" type="number" min="1" step="0.1"></label>
+          <label>腰围（cm） <input id="measureWaist" type="number" min="1" step="0.1"></label>
+          <label>臀围（cm） <input id="measureHip" type="number" min="1" step="0.1"></label>
+        </div>
+        <button class="primary">保存三围</button>
+        <output id="measureStatus" class="small" aria-live="polite"></output>
+      </form>
+      <div id="measureCharts" class="cols3"></div>
+    </section></div>
   <div class="footerNote">热量、BMI 与进度仅用于个人记录和自我管理，不构成医疗建议。</div>
 <div id="page-workout" class="journalPage" hidden><section><h2>Workout Journal.</h2><p class="small">MOVEMENT COLLECTION · 记录实际运动和训练</p><div class="cols"><div><label>运动类别</label><select id="woCat"></select></div><div><label>搜索运动</label><input id="woSearch" placeholder="例如 网球、瑜伽"></div><div><label>选择运动</label><select id="woActivity"></select></div></div><p class="small" id="woReference" aria-live="polite"></p><button id="woChoose">使用所选运动名称</button><div class="cols"><div><label>训练日期</label><input type="date" id="woDate"></div><div><label>运动名称 / 训练部位</label><input id="woArea" placeholder="例如 网球或臀腿"></div><div><label>训练时长（分钟）</label><input type="number" min="0" id="woMinutes"></div><div><label>参考运动消耗（kcal，选填）</label><input type="number" min="0" id="woEnergy"><button type="button" class="soft" id="woApplyEstimate" disabled>填入估算消耗</button></div></div><p class="small">净运动消耗估算已扣除静息消耗，可按实际情况手动调整。</p><h3>Exercises · 训练动作（举铁时选填）</h3><div id="woRows"></div><button id="woAdd">+ 添加动作 / 组</button><p><label>训练备注</label><textarea id="woNote" rows="2"></textarea></p><div class="line"><button class="primary" id="woSave">保存训练 / 打卡</button><button id="woNew">新建</button></div><p id="woMessage" class="small" role="status"></p></section><section><h2>Training History.</h2><div class="cols"><div><label>按月份筛选</label><input type="month" id="woMonth"></div><div><label>训练统计</label><p id="woStats"></p></div></div><h3>每日运动消耗</h3><div id="woEnergyChart"></div><p><label>导入旧运动账本（JSON，仅保存在本机）</label><input id="woImport" type="file" accept=".json,application/json"></p><div id="woHistory"></div></section></div></main>
 <script>
@@ -189,6 +242,100 @@ const sum=a=>a.reduce((s,r)=>s+r.kcal,0), rows=()=>data.records[day]||[];
 function save(){try{localStorage.setItem('diet-v1',JSON.stringify(data));showSaved()}catch{alert('浏览器存储不可用，请导出备份')}}
 function el(tag,text,cls){let e=document.createElement(tag); if(text!==undefined&&text!==null)e.textContent=text; if(cls)e.className=cls; return e}
 function reset(){edit=-1; $('foodCalc').open=false; $('density').value=''; $('grams').value=''; updateFoodCalc(); $('form').reset(); $('formTitle').textContent='添加饮食'; $('cancel').hidden=true}
+const measureFields=[['measureChest','胸围'],['measureWaist','腰围'],['measureHip','臀围']];
+function workoutTotal(date){
+  return woData.reduce((total,workout)=>workout?.date===date && Number.isFinite(workout.energy) && workout.energy>=0 ? total+workout.energy : total,0);
+}
+function renderHome(){
+  const date=today();
+  const eaten=sum((data.records[date]||[]).filter(record=>record.done));
+  const target=targetFor(date);
+  const exercise=workoutTotal(date);
+  const budget=target==null?null:target+exercise;
+  $('homeRing').style.setProperty('--progress',(budget>0?Math.min(100,eaten/budget*100):0)+'%');
+  $('homeEaten').textContent=eaten+' kcal';
+  $('homeBalance').textContent=budget==null?'还可吃 · 尚未设置目标':(eaten>budget?'超出计划 ':'还可吃 ')+Math.round(Math.abs(budget-eaten))+' kcal';
+  $('homeWorkout').textContent='今日运动消耗 · '+Math.round(exercise)+' kcal';
+  $('homeWeight').value=data.weights?.[date]??'';
+  const latest=Object.keys(data.measurements||{}).sort().pop();
+  $('homeMeasures').textContent=latest?'最近三围记录 · '+latest:'胸围、腰围、臀围趋势';
+  renderTodos(date);
+}
+function renderTodos(date){
+  const host=$('todoList');
+  host.replaceChildren();
+  const tasks=data.todos?.[date]||[];
+  $('todoCount').textContent=tasks.filter(t=>t.done).length+' / '+tasks.length;
+  if(!tasks.length){host.append(el('li','暂无待办','small'));return;}
+  for(const task of [...tasks].sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'))){
+    const row=el('li'), label=el('label'), check=el('input'), remove=el('button','×');
+    check.type='checkbox';check.checked=task.done;
+    check.onchange=()=>{task.done=check.checked;save();$('todoCount').textContent=tasks.filter(t=>t.done).length+' / '+tasks.length;};
+    remove.type='button';remove.setAttribute('aria-label','移除 '+task.name);
+    remove.onclick=()=>{tasks.splice(tasks.indexOf(task),1);save();renderTodos(date);};
+    label.append(check,el('span',task.kind+' · '+task.name));
+    row.append(label,el('time',task.time),remove);
+    host.append(row);
+  }
+}
+$('todoForm').onsubmit=e=>{
+  e.preventDefault();
+  const name=$('todoName').value.trim();
+  if(!name)return;
+  const date=today();
+  data.todos??={};
+  data.todos[date]??=[];
+  data.todos[date].push({kind:$('todoKind').value,name,time:$('todoTime').value,done:false});
+  save();e.currentTarget.reset();$('todoAdd').open=false;renderTodos(date);
+};
+$('homeWeightForm').onsubmit=e=>{
+  e.preventDefault();
+  const date=today(), input=$('homeWeight');
+  if(!input.checkValidity())return;
+  data.weights??={};data.weights[date]=Number(input.value);
+  if($('weightDate').value===date)$('weightValue').value=input.value;
+  save();renderWeight();
+  $('homeWeightStatus').textContent='已记录今日体重';
+};
+$('measureForm').onsubmit=e=>{
+  e.preventDefault();
+  const date=$('measureDate').value;
+  const values=measureFields.filter(([id])=>$(id).value!=='').map(([id])=>[id,Number($(id).value)]);
+  if(!date||date>today()||!values.length){$('measureStatus').textContent='请选择有效日期并填写至少一项围度。';return;}
+  data.measurements??={};
+  data.measurements[date]={...data.measurements[date],...Object.fromEntries(values)};
+  save();renderMeasures();renderHome();
+  $('measureStatus').textContent='已保存三围记录';
+};
+function renderMeasures(){
+  const date=$('measureDate');
+  date.max=today();
+  if(!date.value)date.value=today();
+  const history=data.measurements||{};
+  for(const [id] of measureFields)$(id).value=history[date.value]?.[id]??'';
+  const charts=$('measureCharts');
+  charts.replaceChildren();
+  for(const [id,label] of measureFields){
+    const box=el('div','','measureChart');
+    const points=Object.keys(history).sort().filter(d=>Number.isFinite(history[d][id])).map(d=>[d,history[d][id]]);
+    box.append(el('h3',label));
+    if(!points.length){box.append(el('small','暂无记录'));charts.append(box);continue;}
+    const values=points.map(p=>p[1]), min=Math.min(...values)-1,max=Math.max(...values)+1;
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 240 70');svg.setAttribute('role','img');svg.setAttribute('aria-label',label+'趋势');
+    const coordinates=points.map((p,i)=>[points.length===1?120:10+i*220/(points.length-1),60-(p[1]-min)*50/(max-min)]);
+    const path=document.createElementNS(svg.namespaceURI,'polyline');
+    path.setAttribute('points',coordinates.map(p=>p.join(',')).join(' '));path.setAttribute('fill','none');path.setAttribute('stroke','var(--green)');path.setAttribute('stroke-width','2');svg.append(path);
+    coordinates.forEach(([x,y],i)=>{
+      const dot=document.createElementNS(svg.namespaceURI,'circle');
+      dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',3);dot.setAttribute('fill','var(--green)');
+      const tip=document.createElementNS(svg.namespaceURI,'title');tip.textContent=points[i][0]+' · '+points[i][1]+' cm';dot.append(tip);svg.append(dot);
+    });
+    box.append(el('strong',values.at(-1)+' cm'),svg,el('small',points[0][0]+' 至 '+points.at(-1)[0]));
+    charts.append(box);
+  }
+}
+$('measureDate').onchange=renderMeasures;
 function selectDay(d){day=d;$('weightDate').value=d;$('weightValue').value=data.weights?.[d]??''; view=new Date(d+'T12:00:00'); view.setDate(1); reset(); $('foodEditor').open=false; render()}
 function today(){return fmt(new Date())}
 function targetFor(d){let k=Object.keys(data.targetHistory||{}).filter(x=>x<=d).sort().pop(); return k?data.targetHistory[k]:null}
@@ -227,7 +374,7 @@ function renderTarget(){
 }
 function renderDailyBalance(){
   const target=targetFor(day);
-  const exercise=woData.reduce((total,workout)=>workout?.date===day && Number.isFinite(workout.energy) && workout.energy>=0 ? total+workout.energy : total,0);
+  const exercise=workoutTotal(day);
   const eaten=sum(rows().filter(record=>record.done));
   const remaining=target==null ? null : Math.round(target+exercise-eaten);
   $('remainingLabel').textContent=remaining!==null && remaining<0 ? '超出计划' : '还可吃';
@@ -253,7 +400,7 @@ $('weightSave').onclick=()=>{let d=$('weightDate').value,w=Number($('weightValue
 $('weightDelete').onclick=()=>{let d=$('weightDate').value;if(data.weights?.[d]!=null&&confirm('删除该日体重记录？')){delete data.weights[d];$('weightValue').value='';save();renderWeight()}};
 
 function render(){renderWeight();
-  renderProfile(); renderTarget();
+  renderProfile(); renderTarget(); renderHome(); renderMeasures();
   let y=view.getFullYear(),m=view.getMonth(); $('month').textContent=`${y}年 ${m+1}月`;
   $('calendar').replaceChildren(); ['一','二','三','四','五','六','日'].forEach(w=>$('calendar').append(el('small',w)));
   for(let i=0;i<(new Date(y,m,1).getDay()+6)%7;i++) $('calendar').append(el('span',''));
@@ -356,7 +503,7 @@ window.addEventListener('popstate',()=>openPage(location.hash.slice(1)||'home',f
 const woKey='diet-workout-v1';let woData=[];try{const v=JSON.parse(localStorage.getItem(woKey)||'[]');if(Array.isArray(v))woData=v;}catch{}let woEdit=null;
 render();
 const woEl=id=>document.getElementById(id);function woToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
-function woPersist(){try{localStorage.setItem(woKey,JSON.stringify(woData));renderDailyBalance();showSaved();return true}catch{woEl('woMessage').textContent='保存失败：浏览器存储不可用';return false}}
+function woPersist(){try{localStorage.setItem(woKey,JSON.stringify(woData));renderDailyBalance();renderHome();showSaved();return true}catch{woEl('woMessage').textContent='保存失败：浏览器存储不可用';return false}}
 function woRow(v=['','','',1]){const r=document.createElement('div');r.className='woRow';const labels=['动作名称','重量 kg','次数/组','组数'];v.forEach((x,i)=>{const a=document.createElement('input');a.type=i?'number':'text';a.placeholder=labels[i];a.setAttribute('aria-label',labels[i]);a.value=x;if(i){a.min=i===1?'0':'1';a.step=i===1?'any':'1'}r.append(a)});const b=document.createElement('button');b.textContent='删除';b.onclick=()=>r.remove();r.append(b);woEl('woRows').append(r);}
 function woLoad(v){woEdit=v?.id||null;woEl('woDate').value=v?.date||woToday();woEl('woArea').value=v?.area||'';woEl('woMinutes').value=v?.minutes??'';woEl('woEnergy').value=v?.energy??'';woEl('woNote').value=v?.note||'';woEl('woRows').replaceChildren();(v?.rows||[['','','',1]]).forEach(woRow);woEl('woMessage').textContent='';}
 function renderWorkoutEnergy(month){
