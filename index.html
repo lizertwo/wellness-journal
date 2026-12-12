@@ -77,13 +77,11 @@ body{background:var(--bg);color:var(--text)}main{max-width:1000px;padding-top:18
 section,.card{background:var(--card);border-color:var(--line);border-radius:8px;box-shadow:none}section h2,h1,h2,h3,strong,.kpiValue,.total{color:var(--text)}button,input,select,textarea,.journalNav button{background:var(--card);color:var(--text);border-color:var(--line);border-radius:6px}button.soft,.calendar button,.quoteBox,.kpi,.targetbox{background:var(--card2);color:var(--text);border-color:var(--line)}button.primary,.journalNav button[aria-pressed=true],.calendar button.active{background:var(--accent);border-color:var(--accent);color:var(--buttonText)}.journalNav{background:var(--bg);border-radius:0}.progress{background:var(--card2)}.bar{background:var(--accent2);transition:width .45s}td,th,.entry,.woHistoryItem,hr.soft{border-color:var(--line)}.journalPage:not([hidden]){animation:editorEnter .45s both}#weightChart text{fill:var(--muted)}#weightChart line{stroke:var(--line)}#weightChart polyline{stroke:var(--accent);stroke-dasharray:1400;animation:editorDraw 1.1s ease both}#weightChart circle{fill:var(--accent)}
 body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNav{transition:background-color .8s,color .8s,border-color .8s}.savedToast{position:fixed;bottom:22px;right:22px;background:var(--accent);color:var(--buttonText);padding:12px 18px;z-index:30;box-shadow:var(--shadow);animation:editorEnter .25s both}.savedToast[hidden]{display:none}.editorFlash{animation:editorEnter .32s both!important}
 @keyframes editorEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes editorSpin{to{transform:rotate(360deg)}}@keyframes editorDraw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}@media(max-width:560px){.editionMark{font-size:25px;right:3%;top:24%}.hero{padding:20px 0}.homeCard{min-height:190px}.homeCard strong{font-size:23px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.foodTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:10px;margin:14px 0 20px}
-.foodTools:has(>details[open]){grid-template-columns:minmax(0,1fr)}
+.foodTools{margin:14px 0 20px}
 #form{display:grid;gap:10px}
 #form input,#form select{width:100%;min-width:0}
 #form .foodCalc{margin:0}
 #meals>h2{font-size:19px;margin:16px 0 4px}
-@media(max-width:380px){.foodTools{grid-template-columns:minmax(0,1fr)}}
 
 .foodDisclosure{border:1px solid var(--line);border-radius:8px;background:var(--card2);padding:0 12px}
 .foodDisclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;cursor:pointer;font-weight:600;list-style:none}
@@ -141,19 +139,6 @@ body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNa
       <div class="line"><button class="primary" type="submit">保存记录</button><button type="button" id="cancel" hidden>取消编辑</button></div>
     </form>
       </details>
-      <details id="foodPlan" class="foodDisclosure">
-        <summary>每日热量计划<span class="foodToggle" aria-hidden="true"></span></summary>
-        <div class="targetbox">
-      <label for="target"><strong>全局每日热量参考值（kcal）</strong></label>
-      <input id="target" type="number" min="1" step="1" placeholder="选填">
-      <div class="line">
-        <button id="saveTarget" class="primary">保存并应用于今天及以后</button>
-        <button id="clearTarget" class="soft">从今天起取消参考值</button>
-      </div>
-      <p class="small">每日参考值从今天起生效。</p>
-      <p id="targetSummary" class="small"></p>
-    </div>
-      </details>
     </div>
     <div id="meals"></div>
   </section><section>
@@ -176,7 +161,16 @@ body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNa
         <div class="line between"><strong>目标进度</strong><span class="small" id="progressText">未设置目标</span></div>
         <div class="progress" style="margin-top:8px"><div id="goalBar" class="bar"></div></div>
       </div>
-    </section><section><h2>每日热量计划</h2><button type="button" id="profileFoodPlan">前往饮食档案设置</button></section></div>
+    </section><section><h2>每日热量计划</h2><div class="targetbox">
+      <label for="target"><strong>全局每日热量参考值（kcal）</strong></label>
+      <input id="target" type="number" min="1" step="1" placeholder="选填">
+      <div class="line">
+        <button id="saveTarget" class="primary">保存并应用于今天及以后</button>
+        <button id="clearTarget" class="soft">从今天起取消参考值</button>
+      </div>
+      <p class="small">每日参考值从今天起生效。</p>
+      <p id="targetSummary" class="small"></p>
+    </div></section></div>
   <div class="footerNote">热量、BMI 与进度仅用于个人记录和自我管理，不构成医疗建议。</div>
 <div id="page-workout" class="journalPage" hidden><section><h2>Workout Journal.</h2><p class="small">MOVEMENT COLLECTION · 记录实际运动和训练</p><div class="cols"><div><label>运动类别</label><select id="woCat"></select></div><div><label>搜索运动</label><input id="woSearch" placeholder="例如 网球、瑜伽"></div><div><label>选择运动</label><select id="woActivity"></select></div></div><p class="small" id="woReference"></p><button id="woChoose">使用所选运动名称</button><div class="cols"><div><label>训练日期</label><input type="date" id="woDate"></div><div><label>运动名称 / 训练部位</label><input id="woArea" placeholder="例如 网球或臀腿"></div><div><label>训练时长（分钟）</label><input type="number" min="0" id="woMinutes"></div><div><label>参考运动消耗（kcal，选填）</label><input type="number" min="0" id="woEnergy"></div></div><p class="small">运动消耗为粗略估算，独立记录，不从饮食摄入中扣除。</p><h3>Exercises · 训练动作（举铁时选填）</h3><div id="woRows"></div><button id="woAdd">+ 添加动作 / 组</button><p><label>训练备注</label><textarea id="woNote" rows="2"></textarea></p><div class="line"><button class="primary" id="woSave">保存训练 / 打卡</button><button id="woNew">新建</button></div><p id="woMessage" class="small" role="status"></p></section><section><h2>Training History.</h2><div class="cols"><div><label>按月份筛选</label><input type="month" id="woMonth"></div><div><label>训练统计</label><p id="woStats"></p></div></div><p><label>导入旧运动账本（JSON，仅保存在本机）</label><input id="woImport" type="file" accept=".json,application/json"></p><div id="woHistory"></div></section></div></main>
 <script>
@@ -234,7 +228,7 @@ function renderDailyBalance(){
   $('remainingLabel').textContent=remaining!==null && remaining<0 ? '超出计划' : '还可吃';
   $('remaining').textContent=remaining===null ? '—' : Math.abs(remaining)+' kcal';
   $('compareTarget').textContent=target==null
-    ? '请先设置该日适用的热量计划。运动消耗：'+Math.round(exercise)+' kcal'
+    ? '请在减脂档案设置每日热量计划。运动消耗：'+Math.round(exercise)+' kcal'
     : '目标 '+target+' + 运动消耗 '+Math.round(exercise)+' − 已食用 '+eaten+' kcal';
 }
 function renderWeight(){
@@ -292,12 +286,6 @@ function closeFoodEditor(){
   $('foodEditor').open=false;
   $('foodEditor').querySelector('summary').focus();
 }
-$('profileFoodPlan').onclick=()=>{
-  openPage('food');
-  $('foodPlan').open=true;
-  $('foodPlan').scrollIntoView({block:'nearest'});
-  $('target').focus({preventScroll:true});
-};
 $('prev').onclick=()=>{view.setMonth(view.getMonth()-1); render()};
 $('next').onclick=()=>{view.setMonth(view.getMonth()+1); render()};
 $('picker').onchange=e=>{if(e.target.value) selectDay(e.target.value)};
