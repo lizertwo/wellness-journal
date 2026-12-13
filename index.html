@@ -215,6 +215,31 @@ body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNa
 
 .homeTile .homeCard strong{font-size:clamp(18px,4vw,30px)}
 .journalNav button{overflow-wrap:anywhere}
+
+.journalHeading h1 {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 7px;
+  letter-spacing: -.025em;
+  transition: transform .28s ease, text-shadow .28s ease;
+}
+.journalHeading h1::after {
+  content: '';
+  inline-size: 2.25rem;
+  block-size: 2px;
+  border-radius: 2px;
+  background: var(--accent2);
+  transform-origin: left;
+  transition: transform .28s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journalPage:not([hidden]):has(> .journalHeading) { animation: none; }
+  .journalPage:not([hidden]) > .journalHeading { animation: editorEnter .48s ease-out both; }
+  @media (hover: hover) and (pointer: fine) {
+    .journalHeading h1:hover { transform: translateY(-4px); text-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 18%, transparent); }
+    .journalHeading h1:hover::after { transform: scaleX(1.45); }
+  }
+}
 </style>
 </head>
 <body>
