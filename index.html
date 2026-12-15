@@ -282,7 +282,7 @@ body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNa
 <details class="journalFold keywordPanel">
   <summary>长句关键词识别<span class="foodToggle" aria-hidden="true"></span></summary>
   <label for="keyword-food">输入饮食或运动描述</label>
-  <textarea id="keyword-food" rows="3" maxlength="3000" placeholder="例如：午餐吃了两件三文鱼寿司和 150 克香煎三文鱼。"></textarea>
+  <textarea id="keyword-food" rows="3" maxlength="3000" placeholder="格式：食物名（热量 kcal）或食物名（份量，热量 kcal），多项用顿号或换行。"></textarea>
   <button type="button" class="soft" id="keyword-scan-food">识别并分类</button>
   <div id="keyword-results-food" aria-live="polite"></div>
 </details>
@@ -768,7 +768,7 @@ actList();
 
 
 const quantityNumber = String.raw`(?:\d+(?:\.\d+)?|[零一二两兩三四五六七八九十百]+|半)`;
-const foodUnits = '公斤|千克|毫升|克|kg|ml|g|个|個|杯|碗|份|件|片|颗|顆|块|塊|条|條|盘|盤|粒|只';
+const foodUnits = '公斤|千克|毫升|克|kg|ml|g|个|個|杯|碗|份|件|片|颗|顆|块|塊|条|條|盘|盤|粒|只|口';
 const workoutUnits = '小时|小時|分钟|分鐘|钟|鐘|hours?|hrs?|minutes?|mins?|h|m';
 const keywordText = value => value.normalize('NFKC').toLowerCase();
 const keywordEscape = value => value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -814,7 +814,7 @@ function keywordResults(input){
   const pattern=new RegExp([...byLabel.keys()].map(label=>/^[a-z]/.test(label)?'\\b'+keywordEscape(label)+'\\b':keywordEscape(label)).join('|'),'g');
   const results=[];
   let meal='', planned=false;
-  const clauses=keywordText(input).split(/(?:[,。;!?\n、]+|以及|然后|然後|接着|接著|另外|还有|還有|和(?!牛)|\band\b|\bthen\b)(?![^()]*\))/);
+  const clauses=keywordText(input).replace(/,(?![^()]*\))\s*(?=(?:约|約|大约|大約)?\s*\d+(?:\.\d+)?\s*(?:kcal|千卡|大卡)(?![a-z]|\s*[/每]))/g,' ').split(/(?:[,。;!?\n、]+|以及|然后|然後|接着|接著|另外|还有|還有|和(?!牛)|\band\b|\bthen\b)(?![^()]*\))/);
   for(let clause of clauses){
     clause=clause.replace(/^\s*(?:于|於|在).+?(?:食用|吃了|喝了)\s*/,'');
     const mealWords=[['早餐',/早餐|早上|breakfast/],['午餐',/午餐|午饭|午飯|中午|lunch/],['下午茶',/下午茶|下午|snack/],['晚餐',/晚餐|晚饭|晚飯|dinner/],['夜宵',/夜宵|宵夜|late.night/]];
@@ -822,16 +822,20 @@ function keywordResults(input){
     if(/计划|計劃|打算|想吃|想喝|will eat|plan to/.test(clause))planned=true;
     if(/已经|已經|吃了|喝了|\bate\b|\bdrank\b/.test(clause))planned=false;
     clause=clause.replace(/(?:^|(?<=\)))\s*(?:以及|及|和|\band\b)\s*/g,'');
-    const labeledFood=/(^|(?<=\)))\s*(?:以及|及|和|\band\b)?\s*([^()]+?)\s*\(\s*(?:([^(),]+),\s*)?(?:约|約|大约|大約)?\s*(\d+(?:\.\d+)?)\s*(?:kcal|千卡|大卡)\s*\)/g;
-    clause=clause.replace(labeledFood,(full,separator,label,portion,kcal)=>{
-      const name=label.split(/(?:食用|吃了|喝了|摄入了|攝入了)\s*/).at(-1)
-        .replace(/^(?:早餐|午餐|下午茶|晚餐|夜宵)\s*[:：]?\s*/,'').trim();
-      if(!name||/(?:共(?:计|計|摄入|攝入)?|总计|總計|合计|合計|消耗|没吃|沒吃|未吃|不吃|没喝|沒喝)/.test(label))return full;
+    const labeledFood=/(?:^|(?<=\)))\s*(?:以及|及|和|\band\b)?\s*([^()]+?)\s*(?:\(\s*(?:([^(),]+),\s*)?(?:约|約|大约|大約)?\s*(\d+(?:\.\d+)?)\s*(?:kcal|千卡|大卡)\s*\)|(?:[：:=]\s*)?(?:约|約|大约|大約)?\s*(\d+(?:\.\d+)?)\s*(?:kcal|千卡|大卡)(?![a-z]|\s*[/每])\s*$)/g;
+    clause=clause.replace(labeledFood,(full,label,portion,parenthesizedKcal,plainKcal)=>{
+      const trailingSips=label.match(new RegExp('(?:喝了|喝)\\s*('+quantityNumber+'\\s*口)\\s*$'));
+      const name=(trailingSips?label.slice(0,trailingSips.index):label).split(/(?:食用|吃了|喝了|摄入了|攝入了)\s*/).at(-1)
+        .replace(/^\s*\d{4}年\d{1,2}月\d{1,2}日(?:\s*\d{1,2}:\d{2})?\s*/,'')
+        .replace(/^(?:早餐|午餐|下午茶|晚餐|夜宵)\s*[:：]?\s*/,'')
+        .replace(/[\s：:=]+$/,'').trim();
+      if(!/[\p{L}]/u.test(name)||/(?:^(?:共|总计|總計|合计|合計)|消耗|没吃|沒吃|未吃|不吃|没喝|沒喝)/.test(label.trim()))return full;
       const match=byLabel.get(name);
       if(match?.type==='workout'||new RegExp(quantityNumber+'\\s*(?:'+workoutUnits+')(?![a-z])').test(name))return full;
       const amount=name.match(new RegExp('^('+quantityNumber+'\\s*(?:'+foodUnits+'))\\s*(.+)$'));
       const food=amount?amount[2]:name;
-      results.push({type:'food',name:byLabel.get(food)?.name||food,meal,planned,portion:portion||amount?.[1]||'',energy:Math.round(Number(kcal))});
+      const drink=/喜茶|奶茶|拿铁|拿鐵|咖啡|喝了/.test(label);
+      results.push({type:'food',name:byLabel.get(food)?.name||food,meal:meal||(drink?'饮品':''),planned,portion:portion||trailingSips?.[1]||amount?.[1]||'',energy:Math.round(Number(parenthesizedKcal??plainKcal))});
       return ' '.repeat(full.length);
     });
     const hits=[...clause.matchAll(pattern)];
@@ -1002,7 +1006,7 @@ const entries = `健康手记|The Wellness Journal
 长句关键词识别|Identify items from text
 输入饮食或运动描述|Describe what you ate or how you exercised
 识别并分类|Identify and categorize
-例如：午餐吃了两件三文鱼寿司和 150 克香煎三文鱼。|Example: Lunch was two pieces of salmon sushi and 150 g of pan-seared salmon.
+格式：食物名（热量 kcal）或食物名（份量，热量 kcal），多项用顿号或换行。|Format: Food (calories kcal) or Food (portion, calories kcal). Separate items with commas or new lines.
 例如：跑步机爬坡走 30 分钟，然后散步半小时。|Example: I walked on an incline treadmill for 30 minutes, then went for a half-hour walk.
 没有找到匹配项。试试写出食物或运动的具体名称。|No matches. Try entering a specific food or activity.
 请先输入一段饮食或运动描述。|Enter a description of your food or workout first.
