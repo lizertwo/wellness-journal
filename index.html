@@ -237,6 +237,7 @@ body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNa
   border-radius:0 0 8px 8px;
 }
 .keywordPanel{margin:0 0 12px}
+#keyword-food::placeholder{color:var(--muted);opacity:1}
 .keywordPanel textarea{display:block;width:100%;margin:4px 0 8px;resize:vertical}
 .keywordResult{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
 .keywordResult p{margin:2px 0 0}
@@ -282,7 +283,7 @@ body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNa
 <details class="journalFold keywordPanel">
   <summary>长句关键词识别<span class="foodToggle" aria-hidden="true"></span></summary>
   <label for="keyword-food">输入饮食或运动描述</label>
-  <textarea id="keyword-food" rows="3" maxlength="3000" placeholder="格式：食物名（热量 kcal）或食物名（份量，热量 kcal），多项用顿号或换行。"></textarea>
+  <textarea id="keyword-food" rows="3" maxlength="3000" placeholder="格式：食物名（份量，kcal）。例如：午餐吃了叉烧饭（半份，350 kcal）、柠檬茶（80 kcal）。"></textarea>
   <button type="button" class="soft" id="keyword-scan-food">识别并分类</button>
   <div id="keyword-results-food" aria-live="polite"></div>
 </details>
@@ -1006,7 +1007,7 @@ const entries = `健康手记|The Wellness Journal
 长句关键词识别|Identify items from text
 输入饮食或运动描述|Describe what you ate or how you exercised
 识别并分类|Identify and categorize
-格式：食物名（热量 kcal）或食物名（份量，热量 kcal），多项用顿号或换行。|Format: Food (calories kcal) or Food (portion, calories kcal). Separate items with commas or new lines.
+格式：食物名（份量，kcal）。例如：午餐吃了叉烧饭（半份，350 kcal）、柠檬茶（80 kcal）。|Format: Food (portion, kcal). Example: Lunch was barbecue pork rice (half a serving, 350 kcal), lemon tea (80 kcal).
 例如：跑步机爬坡走 30 分钟，然后散步半小时。|Example: I walked on an incline treadmill for 30 minutes, then went for a half-hour walk.
 没有找到匹配项。试试写出食物或运动的具体名称。|No matches. Try entering a specific food or activity.
 请先输入一段饮食或运动描述。|Enter a description of your food or workout first.
