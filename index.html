@@ -236,6 +236,11 @@ body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNa
   border-top:0;
   border-radius:0 0 8px 8px;
 }
+.keywordPanel{margin:0 0 12px}
+.keywordPanel textarea{display:block;width:100%;margin:4px 0 8px;resize:vertical}
+.keywordResult{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.keywordResult p{margin:2px 0 0}
+.keywordResult button{flex-shrink:0}
 </style>
 </head>
 <body>
@@ -273,6 +278,14 @@ body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNa
     <div class="foodTools">
       <details id="foodEditor" class="foodDisclosure">
         <summary><span id="formTitle">添加饮食</span><span class="foodToggle" aria-hidden="true"></span></summary>
+    
+<details class="journalFold keywordPanel">
+  <summary>长句关键词识别<span class="foodToggle" aria-hidden="true"></span></summary>
+  <label for="keyword-food">输入饮食或运动描述</label>
+  <textarea id="keyword-food" rows="3" maxlength="3000" placeholder="例如：午餐吃了两件三文鱼寿司和 150 克香煎三文鱼。"></textarea>
+  <button type="button" class="soft" id="keyword-scan-food">识别并分类</button>
+  <div id="keyword-results-food" aria-live="polite"></div>
+</details>
     <form id="form">
       <select id="meal"></select>
       <input id="food" placeholder="具体食物名称" required>
@@ -333,7 +346,14 @@ body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNa
       </form>
       </details>
     </section>
-    </div><div id="page-workout" class="journalPage" hidden><header class="journalHeading"><h1>运动账本</h1></header><section><h2>记录运动</h2><div class="cols"><div><label>运动类别</label><select id="woCat"></select></div><div id="woSearchField"><label>搜索运动</label><input id="woSearch" placeholder="例如 网球、瑜伽"></div><div id="woActivityField"><label>选择运动</label><select id="woActivity"></select></div></div><div id="woStrengthBranch" class="strengthBranch cols3" hidden><label>训练部位<select id="woMuscle"></select></label><label>选择动作<select id="woExercise"></select></label><button type="button" class="soft" id="woAddPreset">＋ 加入力量训练</button></div><p class="small" id="woReference" aria-live="polite"></p><div class="cols"><div><label>训练日期</label><input type="date" id="woDate"></div><div id="woAreaField"><label>运动名称</label><input id="woArea" placeholder="例如 网球或臀腿"></div><div><label>训练时长（分钟）</label><input type="number" min="0" id="woMinutes"></div><div><label>参考运动消耗（kcal，选填）</label><input type="number" min="0" id="woEnergy"></div></div><p class="small">净运动消耗估算已扣除静息消耗，可按实际情况手动调整。</p><details id="woStrength" class="foodDisclosure" hidden><summary>力量训练<span class="foodToggle" aria-hidden="true"></span></summary><div id="woRows"></div><button type="button" id="woAdd">＋ 自定义动作</button></details><details class="journalFold"><summary>训练备注<span class="foodToggle" aria-hidden="true"></span></summary><textarea id="woNote" rows="2" aria-label="训练备注"></textarea></details><div class="actionPair"><button type="button" class="primary" id="woSave">保存训练</button><button type="button" id="woNew">新建</button></div><p id="woMessage" class="small" role="status"></p></section><section><details class="journalFold historyFold"><summary><h2>训练历史</h2><span class="foodToggle" aria-hidden="true"></span></summary><div class="cols"><div><label for="woMonth">按月份筛选</label><input type="month" id="woMonth"></div><div><label>训练统计</label><p id="woStats"></p></div></div><h3>每日运动消耗</h3><div id="woEnergyChart"></div><h3>训练记录</h3><div id="woHistory"></div></details></section></div><div class="footerNote">热量、体重指数与进度仅用于个人记录和自我管理，不构成医疗建议。</div></main>
+    </div><div id="page-workout" class="journalPage" hidden><header class="journalHeading"><h1>运动账本</h1></header><section><h2>记录运动</h2>
+<details class="journalFold keywordPanel">
+  <summary>长句关键词识别<span class="foodToggle" aria-hidden="true"></span></summary>
+  <label for="keyword-workout">输入饮食或运动描述</label>
+  <textarea id="keyword-workout" rows="3" maxlength="3000" placeholder="例如：跑步机爬坡走 30 分钟，然后散步半小时。"></textarea>
+  <button type="button" class="soft" id="keyword-scan-workout">识别并分类</button>
+  <div id="keyword-results-workout" aria-live="polite"></div>
+</details><div class="cols"><div><label>运动类别</label><select id="woCat"></select></div><div id="woSearchField"><label>搜索运动</label><input id="woSearch" placeholder="例如 网球、瑜伽"></div><div id="woActivityField"><label>选择运动</label><select id="woActivity"></select></div></div><div id="woStrengthBranch" class="strengthBranch cols3" hidden><label>训练部位<select id="woMuscle"></select></label><label>选择动作<select id="woExercise"></select></label><button type="button" class="soft" id="woAddPreset">＋ 加入力量训练</button></div><p class="small" id="woReference" aria-live="polite"></p><div class="cols"><div><label>训练日期</label><input type="date" id="woDate"></div><div id="woAreaField"><label>运动名称</label><input id="woArea" placeholder="例如 网球或臀腿"></div><div><label>训练时长（分钟）</label><input type="number" min="0" id="woMinutes"></div><div><label>参考运动消耗（kcal，选填）</label><input type="number" min="0" id="woEnergy"></div></div><p class="small">净运动消耗估算已扣除静息消耗，可按实际情况手动调整。</p><details id="woStrength" class="foodDisclosure" hidden><summary>力量训练<span class="foodToggle" aria-hidden="true"></span></summary><div id="woRows"></div><button type="button" id="woAdd">＋ 自定义动作</button></details><details class="journalFold"><summary>训练备注<span class="foodToggle" aria-hidden="true"></span></summary><textarea id="woNote" rows="2" aria-label="训练备注"></textarea></details><div class="actionPair"><button type="button" class="primary" id="woSave">保存训练</button><button type="button" id="woNew">新建</button></div><p id="woMessage" class="small" role="status"></p></section><section><details class="journalFold historyFold"><summary><h2>训练历史</h2><span class="foodToggle" aria-hidden="true"></span></summary><div class="cols"><div><label for="woMonth">按月份筛选</label><input type="month" id="woMonth"></div><div><label>训练统计</label><p id="woStats"></p></div></div><h3>每日运动消耗</h3><div id="woEnergyChart"></div><h3>训练记录</h3><div id="woHistory"></div></details></section></div><div class="footerNote">热量、体重指数与进度仅用于个人记录和自我管理，不构成医疗建议。</div></main>
 <script>
 const $=id=>document.getElementById(id), meals=['早餐','午餐','下午茶','晚餐','夜宵','饮品'];
 const seed={records:{},notes:{},weights:{},profile:{height:'',currentWeight:'',goalWeight:''},targetHistory:{},startWeight:''};
@@ -747,6 +767,151 @@ ap.onchange=useWorkoutSelection;
 actList();
 
 
+const quantityNumber = String.raw`(?:\d+(?:\.\d+)?|[零一二两兩三四五六七八九十百]+|半)`;
+const foodUnits = '公斤|千克|毫升|克|kg|ml|g|个|個|杯|碗|份|件|片|颗|顆|块|塊|条|條|盘|盤|粒|只';
+const workoutUnits = '小时|小時|分钟|分鐘|钟|鐘|hours?|hrs?|minutes?|mins?|h|m';
+const keywordText = value => value.normalize('NFKC').toLowerCase();
+const keywordEscape = value => value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function keywordNumber(value){
+  const digits='零一二三四五六七八九';
+  if(value==='半')return 0.5;
+  if(Number.isFinite(Number(value)))return Number(value);
+  let total=0, digit=0;
+  for(const char of value){
+    if(char==='十'||char==='百'){total+=(digit||1)*(char==='十'?10:100);digit=0;}
+    else digit='两兩'.includes(char)?2:digits.indexOf(char);
+  }
+  return total+digit;
+}
+function keywordResults(input){
+  const translate=window.translateJournalUI;
+  const entries=[];
+  const add=(name, details, aliases=[])=>{
+    for(const label of new Set([name,translate(name),...aliases])){
+      if(label)entries.push({name,...details,label:keywordText(label)});
+    }
+  };
+  const foodAliases={'三文鱼握寿司':['三文鱼寿司','三文魚壽司','salmon sushi'],'甜虾握寿司':['甜虾寿司','甜蝦壽司'],'日式盐味鸡汤拉面':['盐味拉面','鹽味拉麵'],'港式叉烧饭':['叉烧饭','叉燒飯']};
+  for(const item of menuIdeas)add(item[1],{type:'food',item},foodAliases[item[1]]);
+  const commonFoods=['红枣','紅棗','鸡胸肉','雞胸肉','米饭','米飯','白饭','白飯','鸡蛋','雞蛋','水煮蛋','香蕉','苹果','蘋果','燕麦','燕麥','牛奶','酸奶','乳酪','豆浆','豆漿','拿铁','拿鐵','美式咖啡','奶茶','面包','麵包','吐司','牛肉','三文鱼','三文魚','沙拉','西兰花','西蘭花','番薯','红薯','紅薯','饺子','餃子','寿司','壽司','鸡腿','雞腿','牛油果','rice','chicken breast','egg','eggs','banana','apple','milk','yogurt','latte','dates','oats','toast'];
+  for(const name of commonFoods)add(name,{type:'food'});
+  const activityAliases={
+    '哈他瑜伽':['瑜伽','yoga'],'垫上普拉提':['普拉提','pilates'],'户外慢跑':['跑步','慢跑','戶外慢跑','running','jogging'],
+    '日常散步':['散步','walk','walking'],'户外快走':['快走','brisk walking'],'跑步机慢跑':['跑步机','跑步機','treadmill'],
+    '跑步机爬坡走':['爬坡走','爬坡','incline walk'],'休闲骑行':['骑车','騎車','骑行','cycling'],'自由泳':['游泳','swimming'],
+    '网球单打':['网球','網球','tennis'],'羽毛球':['badminton'],'全身器械训练':['力量训练','力量訓練','重训','重訓','strength training'],
+    '爬楼机':['爬楼','爬樓','stairmaster'],'椭圆机':['橢圓機','elliptical'],'跳绳':['跳繩','jump rope']
+  };
+  for(const [category,items] of Object.entries(activityDB)){
+    for(const [name] of items)add(name,{type:'workout',category,activity:name},activityAliases[name]);
+  }
+  for(const [part,names] of Object.entries(strengthCatalog)){
+    for(const name of names)add(name,{type:'workout',category:'力量训练',part,activity:'全身器械训练'});
+  }
+  entries.sort((a,b)=>b.label.length-a.label.length);
+  const byLabel=new Map();
+  for(const entry of entries)if(!byLabel.has(entry.label))byLabel.set(entry.label,entry);
+  const pattern=new RegExp([...byLabel.keys()].map(label=>/^[a-z]/.test(label)?'\\b'+keywordEscape(label)+'\\b':keywordEscape(label)).join('|'),'g');
+  const results=[];
+  let meal='', planned=false;
+  for(const clause of keywordText(input).split(/[，,。;；！!？?\n、]+|(?:以及|然后|然後|接着|接著|另外|还有|還有|和|\band\b|\bthen\b)/)){
+    const mealWords=[['早餐',/早餐|早上|breakfast/],['午餐',/午餐|午饭|午飯|中午|lunch/],['下午茶',/下午茶|下午|snack/],['晚餐',/晚餐|晚饭|晚飯|dinner/],['夜宵',/夜宵|宵夜|late.night/]];
+    meal=mealWords.find(([,test])=>test.test(clause))?.[0]||meal;
+    if(/计划|計劃|打算|想吃|想喝|will eat|plan to/.test(clause))planned=true;
+    if(/已经|已經|吃了|喝了|\bate\b|\bdrank\b/.test(clause))planned=false;
+    const hits=[...clause.matchAll(pattern)];
+    for(const [index, hit] of hits.entries()){
+      const entry=byLabel.get(hit[0]);
+      const previous=hits[index-1];
+      const start=previous?previous.index+previous[0].length:0;
+      const end=hits[index+1]?.index??clause.length;
+      const before=clause.slice(start,hit.index);
+      const after=clause.slice(hit.index+hit[0].length,end);
+      if(/(?:没吃|沒吃|没喝|沒喝|没做|沒做|没练|沒練|没|沒|不吃|不喝|不做|未吃|未做|没有|沒有|didn't|did not)\s*$/.test(before))continue;
+      const units=entry.type==='food'?foodUnits:workoutUnits;
+      const prefix=before.match(new RegExp('('+quantityNumber+')\\s*('+units+')\\s*(?:的\\s*)?$'));
+      const suffix=after.match(new RegExp('^(?:\\s|了|约|約|大概|共)*('+quantityNumber+')\\s*('+units+')(?![a-z])'));
+      const amount=suffix||(!previous?prefix:null);
+      const measured=amount?keywordNumber(amount[1]):null;
+      const unit=amount?.[2];
+      if(entry.type==='food'){
+        const explicit=after.match(/^\s*(?:约|約|共|大约|大約)?\s*(?:\d+(?:\.\d+)?\s*(?:公斤|千克|毫升|克|kg|ml|g|个|個|杯|碗|份|件|片|颗|顆|块|塊|条|條|盘|盤|粒)\s*)?(?:[（(]\s*)?(?:约|約|共)?\s*(\d+(?:\.\d+)?)\s*(?:kcal|千卡|大卡)(?![a-z]|\s*\/)/i);
+        let grams=unit==='g'||unit==='克'?measured: ['公斤','千克','kg'].includes(unit)?measured*1000:null;
+        if(grams===null&&entry.item&&unit&&[entry.item[4],entry.item[4][0],...(entry.item[4]==='件'?['个','個']:[])].includes(unit))grams=measured*entry.item[3];
+        const portion=grams!==null?grams+' g':amount?measured+' '+unit:'';
+        const energy=explicit?Math.round(Number(explicit[1])):grams!==null&&entry.item?Math.round(grams*entry.item[2]/100):null;
+        results.push({...entry,meal,planned,portion,energy});
+      }else{
+        const hours=unit&&/^(?:小时|小時|h)/.test(unit);
+        const extra=hours&&suffix?after.slice(suffix[0].length).match(new RegExp('^\\s*('+quantityNumber+')\\s*(?:分钟|分鐘|mins?|minutes?)')):null;
+        const minutes=amount?Math.round(measured*(hours?60:1)+(extra?keywordNumber(extra[1]):0)):null;
+        results.push({...entry,minutes});
+      }
+    }
+  }
+  return results;
+}
+function applyKeywordResult(result){
+  const translate=window.translateJournalUI;
+  if(result.type==='food'){
+    openPage('food');
+    reset();
+    $('foodCalc').open=true;
+    if(result.meal)$('meal').value=result.meal;
+    $('food').value=translate(result.name);
+    $('portion').value=result.portion;
+    $('status').value=result.planned?'no':'yes';
+    refreshFoodCalories();
+    if(result.energy!==null){
+      $('kcal').value=result.energy;
+      autoFoodCalories=null;
+    }
+    openFoodEditor();
+    return;
+  }
+  openPage('workout');
+  const date=$('woDate').value;
+  $('woNew').click();
+  $('woDate').value=date||woToday();
+  $('woSearch').value='';
+  ac.value=result.category;
+  actList();
+  ap.value=result.activity;
+  if(result.part)muscle.value=result.part;
+  useWorkoutSelection();
+  if(result.part)exercise.value=result.name;
+  $('woMinutes').value=result.minutes??'';
+  actRef(true);
+  (result.minutes===null?$('woMinutes'):result.part?exercise:ac).focus();
+}
+for(const type of ['food','workout']){
+  const input=$('keyword-'+type);
+  const output=$('keyword-results-'+type);
+  input.addEventListener('input',()=>output.replaceChildren());
+  $('keyword-scan-'+type).onclick=()=>{
+    output.replaceChildren();
+    const results=keywordResults(input.value);
+    if(!results.length){
+      output.append(el('p',input.value.trim()?'没有找到匹配项。试试写出食物或运动的具体名称。':'请先输入一段饮食或运动描述。','small'));
+      return;
+    }
+    for(const result of results){
+      const row=el('div','','keywordResult');
+      const kind=result.type==='food'?(result.meal||'饮食'):result.category;
+      const details=result.type==='food'
+        ? [result.portion,result.energy===null?'待补热量':result.energy+' kcal']
+        : [result.minutes===null?'待补时长':result.minutes+' 分钟'];
+      const copy=el('div');
+      copy.append(el('strong',result.name),el('p',[kind,...details.filter(Boolean)].join(' · '),'small'));
+      const apply=el('button',result.type==='food'?'填入饮食':'填入运动','soft');
+      apply.type='button';
+      apply.onclick=()=>applyKeywordResult(result);
+      row.append(copy,apply);
+      output.append(row);
+    }
+  };
+}
+
 var savedTimer;
 function showSaved(){const el=document.getElementById('savedToast');if(!el)return;el.hidden=false;clearTimeout(savedTimer);savedTimer=setTimeout(()=>el.hidden=true,1800)}
 const editionSelect=document.getElementById('editionMode');let editionPref='auto';try{editionPref=localStorage.getItem('wellness-edition')||'auto'}catch{}if(!['auto','day','night'].includes(editionPref))editionPref='auto';editionSelect.value=editionPref;
@@ -755,6 +920,17 @@ editionSelect.onchange=()=>{try{localStorage.setItem('wellness-edition',editionS
 </script>
 <script>(() => {
 const entries = `健康手记|The Wellness Journal
+长句关键词识别|Identify items from text
+输入饮食或运动描述|Describe what you ate or how you exercised
+识别并分类|Identify and categorize
+例如：午餐吃了两件三文鱼寿司和 150 克香煎三文鱼。|Example: Lunch was two pieces of salmon sushi and 150 g of pan-seared salmon.
+例如：跑步机爬坡走 30 分钟，然后散步半小时。|Example: I walked on an incline treadmill for 30 minutes, then went for a half-hour walk.
+没有找到匹配项。试试写出食物或运动的具体名称。|No matches. Try entering a specific food or activity.
+请先输入一段饮食或运动描述。|Enter a description of your food or workout first.
+填入饮食|Fill food form
+填入运动|Fill workout form
+待补热量|Calories needed
+待补时长|Duration needed
 个人健康记录|Personal wellness
 记录饮食、运动与日常生活。|Track meals, workouts, and daily plans.
 目标与进展|Goals & Progress
