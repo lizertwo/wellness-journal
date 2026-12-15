@@ -814,11 +814,26 @@ function keywordResults(input){
   const pattern=new RegExp([...byLabel.keys()].map(label=>/^[a-z]/.test(label)?'\\b'+keywordEscape(label)+'\\b':keywordEscape(label)).join('|'),'g');
   const results=[];
   let meal='', planned=false;
-  for(const clause of keywordText(input).split(/[，,。;；！!？?\n、]+|(?:以及|然后|然後|接着|接著|另外|还有|還有|和|\band\b|\bthen\b)/)){
+  const clauses=keywordText(input).split(/(?:[,。;!?\n、]+|以及|然后|然後|接着|接著|另外|还有|還有|和(?!牛)|\band\b|\bthen\b)(?![^()]*\))/);
+  for(let clause of clauses){
+    clause=clause.replace(/^\s*(?:于|於|在).+?(?:食用|吃了|喝了)\s*/,'');
     const mealWords=[['早餐',/早餐|早上|breakfast/],['午餐',/午餐|午饭|午飯|中午|lunch/],['下午茶',/下午茶|下午|snack/],['晚餐',/晚餐|晚饭|晚飯|dinner/],['夜宵',/夜宵|宵夜|late.night/]];
     meal=mealWords.find(([,test])=>test.test(clause))?.[0]||meal;
     if(/计划|計劃|打算|想吃|想喝|will eat|plan to/.test(clause))planned=true;
     if(/已经|已經|吃了|喝了|\bate\b|\bdrank\b/.test(clause))planned=false;
+    clause=clause.replace(/(?:^|(?<=\)))\s*(?:以及|及|和|\band\b)\s*/g,'');
+    const labeledFood=/(^|(?<=\)))\s*(?:以及|及|和|\band\b)?\s*([^()]+?)\s*\(\s*(?:([^(),]+),\s*)?(?:约|約|大约|大約)?\s*(\d+(?:\.\d+)?)\s*(?:kcal|千卡|大卡)\s*\)/g;
+    clause=clause.replace(labeledFood,(full,separator,label,portion,kcal)=>{
+      const name=label.split(/(?:食用|吃了|喝了|摄入了|攝入了)\s*/).at(-1)
+        .replace(/^(?:早餐|午餐|下午茶|晚餐|夜宵)\s*[:：]?\s*/,'').trim();
+      if(!name||/(?:共(?:计|計|摄入|攝入)?|总计|總計|合计|合計|消耗|没吃|沒吃|未吃|不吃|没喝|沒喝)/.test(label))return full;
+      const match=byLabel.get(name);
+      if(match?.type==='workout'||new RegExp(quantityNumber+'\\s*(?:'+workoutUnits+')(?![a-z])').test(name))return full;
+      const amount=name.match(new RegExp('^('+quantityNumber+'\\s*(?:'+foodUnits+'))\\s*(.+)$'));
+      const food=amount?amount[2]:name;
+      results.push({type:'food',name:byLabel.get(food)?.name||food,meal,planned,portion:portion||amount?.[1]||'',energy:Math.round(Number(kcal))});
+      return ' '.repeat(full.length);
+    });
     const hits=[...clause.matchAll(pattern)];
     for(const [index, hit] of hits.entries()){
       const entry=byLabel.get(hit[0]);
@@ -895,6 +910,9 @@ for(const type of ['food','workout']){
       output.append(el('p',input.value.trim()?'没有找到匹配项。试试写出食物或运动的具体名称。':'请先输入一段饮食或运动描述。','small'));
       return;
     }
+    const foods=results.filter(result=>result.type==='food');
+    const batch=foods.length>1;
+    const foodFields=[];
     for(const result of results){
       const row=el('div','','keywordResult');
       const kind=result.type==='food'?(result.meal||'饮食'):result.category;
@@ -906,8 +924,69 @@ for(const type of ['food','workout']){
       const apply=el('button',result.type==='food'?'填入饮食':'填入运动','soft');
       apply.type='button';
       apply.onclick=()=>applyKeywordResult(result);
-      row.append(copy,apply);
+      if(batch&&result.type==='food'){
+        const kcal=el('input');
+        kcal.type='number';
+        kcal.min='0';
+        kcal.step='1';
+        kcal.required=true;
+        kcal.value=result.energy??'';
+        kcal.placeholder='热量 kcal';
+        kcal.setAttribute('aria-label',result.name+' · 热量 kcal');
+        kcal.style.width='120px';
+        foodFields.push(kcal);
+        row.append(copy,kcal);
+      }else row.append(copy,apply);
       output.append(row);
+    }
+    if(batch){
+      const controls=el('div','','line');
+      const batchDate=el('input');
+      batchDate.type='date';
+      batchDate.setAttribute('aria-label','日期');
+      const timestamp=keywordText(input.value).match(/(\d{4})[年-](\d{1,2})[月-](\d{1,2})(?:日)?(?:\s*(\d{1,2}):\d{2})?/);
+      if(timestamp)batchDate.value=timestamp.slice(1,4).map((part,index)=>index?part.padStart(2,'0'):part).join('-');
+      if(!batchDate.value)batchDate.value=day;
+      const category=el('select');
+      category.setAttribute('aria-label','餐别');
+      for(const option of meals)category.add(new Option(option,option));
+      const hour=timestamp?.[4]===undefined?null:Number(timestamp[4]);
+      category.value=foods.find(food=>food.meal)?.meal||(hour===null?'午餐':hour<10?'早餐':hour<14?'午餐':hour<17?'下午茶':hour<22?'晚餐':'夜宵');
+      const saveBatch=el('button','保存全部饮食','primary');
+      saveBatch.type='button';
+      const total=el('span','','small');
+      total.setAttribute('aria-live','polite');
+      const updateTotal=()=>{
+        const complete=foodFields.every(field=>field.checkValidity());
+        saveBatch.disabled=!complete;
+        total.textContent=complete?foods.length+' 项 · '+foodFields.reduce((sum,field)=>sum+Number(field.value),0)+' kcal':'请补全热量';
+      };
+      for(const field of foodFields)field.addEventListener('input',updateTotal);
+      updateTotal();
+      saveBatch.onclick=()=>{
+        if(!batchDate.value||!foodFields.every(field=>field.checkValidity()))return;
+        const date=batchDate.value;
+        const items=foods.map((food,index)=>({meal:food.meal||category.value,food:food.name,portion:food.portion,kcal:Number(foodFields[index].value),done:!food.planned,density:null}));
+        const prior=data.records[date];
+        data.records[date]=[...(prior||[]),...items];
+        try{localStorage.setItem('diet-v1',JSON.stringify(data));}
+        catch{
+          if(prior)data.records[date]=prior;
+          else delete data.records[date];
+          total.textContent='保存失败：浏览器存储不可用';
+          return;
+        }
+        showSaved();
+        day=date;
+        view=new Date(date+'T12:00:00');
+        view.setDate(1);
+        openPage('food');
+        render();
+        input.value='';
+        output.replaceChildren(el('p','已保存全部饮食','small'));
+      };
+      controls.append(batchDate,category,total,saveBatch);
+      output.append(controls);
     }
   };
 }
@@ -931,6 +1010,11 @@ const entries = `健康手记|The Wellness Journal
 填入运动|Fill workout form
 待补热量|Calories needed
 待补时长|Duration needed
+餐别|Meal
+保存全部饮食|Save all foods
+已保存全部饮食|All foods saved
+请补全热量|Enter missing calories
+ 项 · | items · 
 个人健康记录|Personal wellness
 记录饮食、运动与日常生活。|Track meals, workouts, and daily plans.
 目标与进展|Goals & Progress
