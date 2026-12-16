@@ -284,7 +284,7 @@ body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNa
   <summary>长句关键词识别<span class="foodToggle" aria-hidden="true"></span></summary>
   <label for="keyword-food">输入饮食或运动描述</label>
   <textarea id="keyword-food" rows="3" maxlength="3000" placeholder="格式：食物名（份量，kcal）。例如：午餐吃了叉烧饭（半份，350 kcal）、柠檬茶（80 kcal）。"></textarea>
-  <button type="button" class="soft" id="keyword-scan-food">识别并分类</button>
+  <div class="line" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="soft" id="keyword-scan-food">识别并分类</button><button type="button" class="soft" id="keyword-clear-food">清空输入</button></div>
   <div id="keyword-results-food" aria-live="polite"></div>
 </details>
     <form id="form">
@@ -352,7 +352,7 @@ body,section,.card,button,input,select,textarea,.hero,.kpi,.targetbox,.journalNa
   <summary>长句关键词识别<span class="foodToggle" aria-hidden="true"></span></summary>
   <label for="keyword-workout">输入饮食或运动描述</label>
   <textarea id="keyword-workout" rows="3" maxlength="3000" placeholder="例如：跑步机爬坡走 30 分钟，然后散步半小时。"></textarea>
-  <button type="button" class="soft" id="keyword-scan-workout">识别并分类</button>
+  <div class="line" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="soft" id="keyword-scan-workout">识别并分类</button><button type="button" class="soft" id="keyword-clear-workout">清空输入</button></div>
   <div id="keyword-results-workout" aria-live="polite"></div>
 </details><div class="cols"><div><label>运动类别</label><select id="woCat"></select></div><div id="woSearchField"><label>搜索运动</label><input id="woSearch" placeholder="例如 网球、瑜伽"></div><div id="woActivityField"><label>选择运动</label><select id="woActivity"></select></div></div><div id="woStrengthBranch" class="strengthBranch cols3" hidden><label>训练部位<select id="woMuscle"></select></label><label>选择动作<select id="woExercise"></select></label><button type="button" class="soft" id="woAddPreset">＋ 加入力量训练</button></div><p class="small" id="woReference" aria-live="polite"></p><div class="cols"><div><label>训练日期</label><input type="date" id="woDate"></div><div id="woAreaField"><label>运动名称</label><input id="woArea" placeholder="例如 网球或臀腿"></div><div><label>训练时长（分钟）</label><input type="number" min="0" id="woMinutes"></div><div><label>参考运动消耗（kcal，选填）</label><input type="number" min="0" id="woEnergy"></div></div><p class="small">净运动消耗估算已扣除静息消耗，可按实际情况手动调整。</p><details id="woStrength" class="foodDisclosure" hidden><summary>力量训练<span class="foodToggle" aria-hidden="true"></span></summary><div id="woRows"></div><button type="button" id="woAdd">＋ 自定义动作</button></details><details class="journalFold"><summary>训练备注<span class="foodToggle" aria-hidden="true"></span></summary><textarea id="woNote" rows="2" aria-label="训练备注"></textarea></details><div class="actionPair"><button type="button" class="primary" id="woSave">保存训练</button><button type="button" id="woNew">新建</button></div><p id="woMessage" class="small" role="status"></p></section><section><details class="journalFold historyFold"><summary><h2>训练历史</h2><span class="foodToggle" aria-hidden="true"></span></summary><div class="cols"><div><label for="woMonth">按月份筛选</label><input type="month" id="woMonth"></div><div><label>训练统计</label><p id="woStats"></p></div></div><h3>每日运动消耗</h3><div id="woEnergyChart"></div><h3>训练记录</h3><div id="woHistory"></div></details></section></div><div class="footerNote">热量、体重指数与进度仅用于个人记录和自我管理，不构成医疗建议。</div></main>
 <script>
@@ -946,6 +946,7 @@ for(const type of ['food','workout']){
   const input=$('keyword-'+type);
   const output=$('keyword-results-'+type);
   input.addEventListener('input',()=>output.replaceChildren());
+  $('keyword-clear-'+type).onclick=()=>{input.value='';output.replaceChildren();input.focus();};
   $('keyword-scan-'+type).onclick=()=>{
     output.replaceChildren();
     if(type==='workout'){
@@ -1061,6 +1062,7 @@ const entries = `健康手记|The Wellness Journal
 长句关键词识别|Identify items from text
 输入饮食或运动描述|Describe what you ate or how you exercised
 识别并分类|Identify and categorize
+清空输入|Clear input
 格式：食物名（份量，kcal）。例如：午餐吃了叉烧饭（半份，350 kcal）、柠檬茶（80 kcal）。|Format: Food (portion, kcal). Example: Lunch was barbecue pork rice (half a serving, 350 kcal), lemon tea (80 kcal).
 例如：跑步机爬坡走 30 分钟，然后散步半小时。|Example: I walked on an incline treadmill for 30 minutes, then went for a half-hour walk.
 没有找到匹配项。试试写出食物或运动的具体名称。|No matches. Try entering a specific food or activity.
