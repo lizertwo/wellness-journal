@@ -673,7 +673,7 @@ for(const b of document.querySelectorAll('[data-entry]'))b.addEventListener('cli
 window.addEventListener('popstate',()=>openPage(location.hash.slice(1)||'home',false));window.addEventListener('hashchange',()=>openPage(location.hash.slice(1)||'home',false));openPage(location.hash.slice(1)||'home',false);
 const woKey='diet-workout-v1';let woData=[];try{const v=JSON.parse(localStorage.getItem(woKey)||'[]');if(Array.isArray(v))woData=v;}catch{}let woEdit=null;
 render();
-const strengthCatalog={"背部":["坐姿划船","坐姿绳索划船","高位下拉","宽握高位下拉","窄握高位下拉","引体向上","辅助引体向上","杠铃俯身划船","单臂哑铃划船","胸托哑铃划船","T 杠划船","器械高位划船","直臂下拉","绳索面拉","俯身反向飞鸟"],"臀腿":["腿举","哈克深蹲","杠铃深蹲","前蹲","高脚杯深蹲","保加利亚分腿蹲","反向箭步蹲","行走箭步蹲","哑铃登阶","器械臀推","杠铃臀推","臀桥","罗马尼亚硬拉","传统硬拉","相扑硬拉","壶铃摆动","腿屈伸","坐姿腿弯举","俯卧腿弯举","髋外展","髋内收","绳索后踢腿","站姿提踵","坐姿提踵"],"胸部":["杠铃卧推","哑铃卧推","上斜哑铃卧推","器械推胸","上斜器械推胸","蝴蝶机夹胸","绳索夹胸","哑铃飞鸟","俯卧撑","双杠臂屈伸"],"肩部":["哑铃肩推","杠铃推举","器械推肩","阿诺德推举","哑铃侧平举","绳索侧平举","哑铃前平举","反向蝴蝶机飞鸟","绳索面拉","哑铃耸肩"],"手臂":["哑铃弯举","杠铃弯举","锤式弯举","牧师凳弯举","绳索弯举","绳索下压","反握绳索下压","过顶绳索臂屈伸","仰卧臂屈伸","窄握卧推","腕弯举"],"核心":["平板支撑","侧平板支撑","死虫式","鸟狗式","卷腹","绳索卷腹","反向卷腹","悬垂举腿","帕洛夫推举","俄罗斯转体","健腹轮","农夫行走"]};
+const strengthCatalog={"背部":["坐姿划船","坐姿绳索划船","高位下拉","宽握高位下拉","窄握高位下拉","引体向上","辅助引体向上","杠铃俯身划船","单臂哑铃划船","胸托哑铃划船","T 杠划船","器械高位划船","直臂下拉","绳索面拉","俯身反向飞鸟"],"臀腿":["腿举","哈克深蹲","杠铃深蹲","前蹲","高脚杯深蹲","保加利亚分腿蹲","垫高保加利亚分腿蹲","反向箭步蹲","行走箭步蹲","哑铃登阶","器械臀推","杠铃臀推","臀桥","罗马尼亚硬拉","传统硬拉","相扑硬拉","壶铃摆动","腿屈伸","坐姿腿弯举","俯卧腿弯举","髋外展","髋内收","绳索后踢腿","站姿提踵","坐姿提踵"],"胸部":["杠铃卧推","哑铃卧推","上斜哑铃卧推","器械推胸","上斜器械推胸","蝴蝶机夹胸","绳索夹胸","哑铃飞鸟","俯卧撑","双杠臂屈伸"],"肩部":["哑铃肩推","杠铃推举","器械推肩","阿诺德推举","哑铃侧平举","绳索侧平举","哑铃前平举","反向蝴蝶机飞鸟","绳索面拉","哑铃耸肩","哑铃Y字举"],"手臂":["哑铃弯举","杠铃弯举","锤式弯举","牧师凳弯举","绳索弯举","绳索下压","反握绳索下压","过顶绳索臂屈伸","仰卧臂屈伸","窄握卧推","腕弯举"],"核心":["平板支撑","侧平板支撑","死虫式","鸟狗式","卷腹","绳索卷腹","反向卷腹","悬垂举腿","帕洛夫推举","俄罗斯转体","健腹轮","农夫行走"]};
 const woEl=id=>document.getElementById(id);function woToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function woPersist(){try{localStorage.setItem(woKey,JSON.stringify(woData));renderDailyBalance();renderHome();showSaved();return true}catch{woEl('woMessage').textContent='保存失败：浏览器存储不可用';return false}}
 function woRow(v=['','','',1]){const r=document.createElement('div');r.className='woRow';const labels=['动作名称','重量 kg','次数/组','组数'];v.forEach((x,i)=>{const a=document.createElement('input');a.type=i?'number':'text';a.placeholder=labels[i];if(i===0)a.setAttribute('list','woMovementNames');a.setAttribute('aria-label',labels[i]);a.value=x;if(i){a.min=i===1?'0':'1';a.step=i===1?'any':'1'}r.append(a)});const b=document.createElement('button');b.textContent='删除';b.onclick=()=>r.remove();r.append(b);woEl('woRows').append(r);}
@@ -704,7 +704,7 @@ function renderWorkoutEnergy(month){
 }
 function woRender(){renderWorkoutEnergy(woEl('woMonth').value);const m=woEl('woMonth').value, a=woData.filter(x=>!m||x.date.startsWith(m)).sort((a,b)=>b.date.localeCompare(a.date));woEl('woStats').textContent=a.length+' 次训练 · '+a.reduce((n,x)=>n+(x.minutes||0),0)+' 分钟';const h=woEl('woHistory');h.replaceChildren();for(const x of a){const div=document.createElement('div');div.className='woHistoryItem';const title=document.createElement('h3');title.textContent=x.date+' · '+x.area;div.append(title);const p=document.createElement('p');p.textContent=x.minutes+' 分钟'+(x.energy==null?'':' · 参考消耗 '+x.energy+' kcal');div.append(p);for(const row of x.rows){const line=document.createElement('p');line.className='small';line.textContent=row[0]+' · '+row[1]+' kg × '+row[2]+' 次 × '+row[3]+' 组';div.append(line)}if(x.note){const p=document.createElement('p');p.textContent=x.note;p.dataset.originalText='';div.append(p)}const edit=document.createElement('button');edit.textContent='编辑';edit.onclick=()=>{woLoad(x);autoWorkoutCalories=null;ac.value=x.rows.length?'力量训练':'全部';actList();if(!x.rows.length){const matching=[...ap.options].find(option=>option.value===x.area);if(matching)ap.value=matching.value;else ap.selectedIndex=-1;syncStrength();actRef();}if(x.rows.length)woEl('woStrength').open=true;woEl('page-workout').scrollIntoView({behavior:'smooth'})};const del=document.createElement('button');del.textContent='删除';del.onclick=()=>{if(confirm(window.translateJournalUI('删除这条训练记录？'))){woData=woData.filter(y=>y.id!==x.id);woPersist();woRender();if(woEdit===x.id)woLoad()}};div.append(edit,del);h.append(div)}if(!a.length)h.textContent='该月暂无训练记录。';}
 woEl('woNew').onclick=()=>{woLoad();autoWorkoutCalories=null;ac.value='全部';woEl('woStrength').open=false;actList();};woEl('woMonth').onchange=woRender;
-woEl('woSave').onclick=()=>{const date=woEl('woDate').value,area=woEl('woStrength').hidden ? ((woEl('woArea').value.trim()===window.translateJournalUI(ap.value)?ap.value:woEl('woArea').value.trim())||ap.value) : (woEdit && woEl('woArea').value.trim() || muscle.value+'力量训练'),minutes=Number(woEl('woMinutes').value),energy=woEl('woEnergy').value===''?null:Number(woEl('woEnergy').value);const rows=[...woEl('woRows').children].map(r=>[...r.querySelectorAll('input')].map((a,i)=>i?Number(a.value):a.value.trim())).filter(r=>r[0]||r[1]||r[2]);if(!date||!area||!Number.isFinite(minutes)||minutes<0||energy!==null&&(!Number.isFinite(energy)||energy<0)||rows.some(r=>!r[0]||r[1]<0||!Number.isInteger(r[2])||r[2]<1||!Number.isInteger(r[3])||r[3]<1)){woEl('woMessage').textContent='请检查日期、训练部位及各组数据。';return}const id=woEdit||('wo-'+Date.now());const v={id,date,area,minutes,energy,rows,note:woEl('woNote').value};woData=woData.filter(x=>x.id!==id);woData.push(v);woEdit=id;if(woPersist())woEl('woMessage').textContent='已保存训练记录。';woEl('woMonth').value=date.slice(0,7);woRender()};
+woEl('woSave').onclick=()=>{const date=woEl('woDate').value,area=woEl('woStrength').hidden ? ((woEl('woArea').value.trim()===window.translateJournalUI(ap.value)?ap.value:woEl('woArea').value.trim())||ap.value) : (woEl('woArea').value.trim() || muscle.value+'力量训练'),minutes=Number(woEl('woMinutes').value),energy=woEl('woEnergy').value===''?null:Number(woEl('woEnergy').value);const rows=[...woEl('woRows').children].map(r=>[...r.querySelectorAll('input')].map((a,i)=>i?Number(a.value):a.value.trim())).filter(r=>r[0]||r[1]||r[2]);if(!date||!area||!Number.isFinite(minutes)||minutes<0||energy!==null&&(!Number.isFinite(energy)||energy<0)||rows.some(r=>!r[0]||r[1]<0||!Number.isInteger(r[2])||r[2]<1||!Number.isInteger(r[3])||r[3]<1)){woEl('woMessage').textContent='请检查日期、训练部位及各组数据。';return}const id=woEdit||('wo-'+Date.now());const v={id,date,area,minutes,energy,rows,note:woEl('woNote').value};woData=woData.filter(x=>x.id!==id);woData.push(v);woEdit=id;if(woPersist())woEl('woMessage').textContent='已保存训练记录。';woEl('woMonth').value=date.slice(0,7);woRender()};
 woLoad();woEl('woMonth').value=woToday().slice(0,7);woRender();
 const activityDB={"瑜伽与普拉提": [["哈他瑜伽", 2.5], ["流瑜伽", 3.5], ["阿斯汤加瑜伽", 4.0], ["阴瑜伽", 2.0], ["高温瑜伽", 3.0], ["空中瑜伽", 3.0], ["力量瑜伽", 4.0], ["垫上普拉提", 2.8], ["器械普拉提", 3.0], ["Barre 芭蕾塑形", 3.5]], "健身房有氧": [["跑步机平地快走", 4.3], ["跑步机爬坡走", 6.0], ["跑步机慢跑", 7.0], ["跑步机中速跑", 9.0], ["椭圆机", 5.0], ["爬楼机", 9.0], ["室内单车", 6.0], ["动感单车", 8.5], ["划船机", 7.0], ["风阻单车", 8.0]], "力量训练": [["臀腿力量训练", 3.5], ["肩部力量训练", 3.5], ["背部力量训练", 3.5], ["手臂力量训练", 3.5], ["胸部力量训练", 3.5], ["腹部核心训练", 3.8], ["全身器械训练", 3.5], ["自重力量训练", 3.8], ["壶铃循环训练", 6.0], ["高强度力量训练", 6.0]], "团课与功能训练": [["HIIT", 7.0], ["Tabata", 8.0], ["CrossFit", 8.0], ["Body Pump", 5.0], ["Body Combat", 7.5], ["有氧健身操", 4.8], ["踏板操", 6.0], ["TRX", 5.0], ["跳绳", 11.8], ["蹦床健身操", 4.5]], "球类运动": [["网球单打", 8.0], ["网球双打", 6.0], ["羽毛球", 5.5], ["乒乓球", 4.0], ["壁球", 7.3], ["匹克球", 5.5], ["板式网球", 6.0], ["篮球", 6.5], ["足球", 7.0], ["高尔夫", 4.3]], "舞蹈": [["K-pop 舞蹈", 5.0], ["Jazz 爵士舞", 5.0], ["Hip-hop", 6.0], ["Urban Dance", 5.0], ["芭蕾舞", 5.0], ["拉丁舞", 5.5], ["Zumba", 6.5], ["肚皮舞", 4.5], ["钢管舞", 4.5], ["现代舞", 5.0]], "户外运动": [["日常散步", 2.8], ["City Walk", 3.5], ["户外快走", 4.8], ["户外慢跑", 7.5], ["户外中速跑", 9.0], ["徒步", 5.3], ["爬山", 6.5], ["休闲骑行", 4.0], ["公路自行车", 8.0], ["户外攀岩", 8.0]], "水上运动": [["自由泳", 5.8], ["蛙泳", 5.3], ["仰泳", 4.8], ["蝶泳", 13.8], ["水中有氧操", 5.5], ["冲浪", 3.0], ["桨板", 4.0], ["皮划艇", 5.0], ["浮潜", 5.0], ["水肺潜水", 7.0]], "搏击与武术": [["拳击沙袋", 5.8], ["拳击陪练", 7.8], ["泰拳", 8.0], ["踢拳", 7.3], ["跆拳道", 7.3], ["空手道", 7.3], ["巴西柔术", 7.0], ["柔道", 7.3], ["击剑", 6.0], ["太极拳", 3.0]], "休闲及其他": [["双板滑雪", 5.3], ["单板滑雪", 5.3], ["滑冰", 5.5], ["轮滑", 7.0], ["滑板", 5.0], ["马术", 5.5], ["保龄球", 3.0], ["射箭", 4.3], ["室内抱石", 8.0], ["全身拉伸", 2.3]]};
 const ac=woEl('woCat'), ap=woEl('woActivity');
@@ -723,7 +723,7 @@ function syncStrength(){
   woEl('woAreaField').hidden=strength;
   listExercises();
 }
-muscle.onchange=listExercises;
+muscle.onchange=()=>{listExercises();woEl('woArea').value='';};
 woEl('woAddPreset').onclick=()=>{
   if(!exercise.value)return;
   woRow([window.translateJournalUI(exercise.value),'','',1]);
@@ -871,6 +871,44 @@ function keywordResults(input){
   }
   return results;
 }
+
+function parseStrengthImport(input){
+  const s=input.normalize('NFKC');
+  const blocks=s.split(/(?=(?:^|\n)\s*(?:日期\s*[:：]\s*)?\d{4}[-年]\d{1,2}[-月]\d{1,2}(?:日)?)/).filter(x=>x.trim());
+  const out=[];
+  for(const block of blocks){
+    const rows=[];
+    for(const line of block.split(/[\n;；、]+/)){
+      const m=line.trim().match(/^[-*\s]*([^()]+?)\s*\(\s*(\d+(?:\.\d+)?)\s*(?:kg|公斤|千克)\s*[,，]\s*(\d+)\s*组\s*[,，]\s*(\d+)\s*次(?:\s*\/\s*组)?\s*\)/i);
+      if(!m||!Number(m[3])||!Number(m[4]))continue;
+      rows.push([m[1].trim(),Number(m[2]),Number(m[4]),Number(m[3])]);
+    }
+    if(!rows.length)continue;
+    const d=block.match(/(\d{4})[-年](\d{1,2})[-月](\d{1,2})/);
+    const area=block.match(/训练部位\s*[:：]\s*([^\n]+)/)?.[1].trim()||'力量训练';
+    const minutes=block.match(/(\d+(?:\.\d+)?)\s*分钟/)?.[1];
+    const energy=block.match(/(\d+(?:\.\d+)?)\s*(?:千卡|大卡|kcal)/i)?.[1];
+    const part=/臀|腿/.test(area)?'臀腿':/肩/.test(area)?'肩部':/背/.test(area)?'背部':/胸/.test(area)?'胸部':/臂/.test(area)?'手臂':/核心|腹/.test(area)?'核心':Object.keys(strengthCatalog).find(p=>strengthCatalog[p].includes(rows[0][0]))||'背部';
+    out.push({rows,area,part,date:d?[d[1],d[2].padStart(2,'0'),d[3].padStart(2,'0')].join('-'):null,minutes:minutes===undefined?null:Number(minutes),energy:energy===undefined?null:Number(energy)});
+  }
+  return out;
+}
+function fillStrengthImport(v){
+  openPage('workout');
+  const date=woEl('woDate').value;
+  woEl('woNew').click();
+  woEl('woDate').value=v.date||date||woToday();
+  ac.value='力量训练';actList();muscle.value=v.part;listExercises();
+  woEl('woArea').value=v.area;
+  woEl('woRows').replaceChildren();v.rows.forEach(woRow);
+  woEl('woStrength').open=true;
+  woEl('woMinutes').value=v.minutes??'';
+  actRef(true);
+  if(v.energy!==null){woEl('woEnergy').value=v.energy;autoWorkoutCalories=null;}
+  woEl('woNote').value=v.minutes===null?'训练时长未提供':'';
+  woEl('woMessage').textContent='已填入全部动作，请核对后保存训练。';
+}
+
 function applyKeywordResult(result){
   const translate=window.translateJournalUI;
   if(result.type==='food'){
@@ -910,6 +948,22 @@ for(const type of ['food','workout']){
   input.addEventListener('input',()=>output.replaceChildren());
   $('keyword-scan-'+type).onclick=()=>{
     output.replaceChildren();
+    if(type==='workout'){
+      const imports=parseStrengthImport(input.value);
+      if(imports.length){
+        for(const v of imports){
+          const row=el('div','','keywordResult');
+          const info=el('div');
+          info.append(el('strong',(v.date||'当前日期')+' · '+v.area));
+          for(const item of v.rows)info.append(el('p',item[0]+' · '+item[1]+' kg × '+item[2]+' 次 × '+item[3]+' 组','small'));
+          info.append(el('p',(v.minutes===null?'待补时长':v.minutes+' 分钟')+' · '+(v.energy===null?'按时长估算热量':v.energy+' kcal'),'small'));
+          const apply=el('button','填入全部训练','soft');apply.type='button';apply.onclick=()=>fillStrengthImport(v);
+          row.append(info,apply);output.append(row);
+        }
+        if(imports.length===1)fillStrengthImport(imports[0]);
+        return;
+      }
+    }
     const results=keywordResults(input.value);
     if(!results.length){
       output.append(el('p',input.value.trim()?'没有找到匹配项。试试写出食物或运动的具体名称。':'请先输入一段饮食或运动描述。','small'));
